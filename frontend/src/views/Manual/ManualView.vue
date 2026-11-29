@@ -784,7 +784,7 @@ const pestana = ref('lectura')
 
 // Video del manual: completar UNA de las dos opciones
 const VIDEO_YOUTUBE_ID = ''  // solo el ID de YouTube, ej: 'AbC123xYz'
-const VIDEO_MP4 = ''         // o un .mp4 del servidor, ej: '/__v2/modulo_eph/docs/manual.mp4'
+const VIDEO_MP4 = '/__v2/modulo_eph/docs/manual_video.mp4'  // .mp4 subido al servidor, junto a los PDF de la Biblioteca
 
 const flujoGeneral = [
   { icon: 'fa-solid fa-plus-circle',     label: 'Crear proyecto',          id: 'paso-1' },
@@ -1147,10 +1147,11 @@ function cerrarSesion() {
 }
 
 /* ===================== Video ===================== */
-.video-card { background: #fff; border-radius: 14px; padding: 16px; border: 1px solid $color-borde; box-shadow: 0 8px 18px $color-sombra-suave; display: flex; flex-direction: column; gap: 14px; }
-.video-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #0b1f2a; }
-.video-wrap iframe, .video-wrap video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.video-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: rgba(255,255,255,0.7); font-weight: 600; i { font-size: 3.5rem; opacity: 0.6; } }
+.video-card { width: 100%; max-width: 960px; align-self: center; box-sizing: border-box; background: #fff; border-radius: 14px; padding: 16px; border: 1px solid $color-borde; box-shadow: 0 8px 18px $color-sombra-suave; display: flex; flex-direction: column; gap: 14px; }
+.video-wrap { width: 100%; border-radius: 10px; overflow: hidden; }
+.video-wrap video { display: block; width: 100%; height: auto; }
+.video-wrap iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.video-placeholder { aspect-ratio: 16 / 9; background: #0b1f2a; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: rgba(255,255,255,0.7); font-weight: 600; i { font-size: 3.5rem; opacity: 0.6; } }
 .video-desc { margin: 0; text-align: center; color: $color-texto-secundario; }
 
 /* ===================== Pantallas angostas ===================== */
