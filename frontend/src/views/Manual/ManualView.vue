@@ -146,7 +146,7 @@
                     <div class="filtros-panel-mockup">
                       <div class="filtro-mockup filtro-buscar-mockup">
                         <div class="filtro-label-mockup">Buscar</div>
-                        <div class="mockup-input"><span class="mockup-placeholder">Código o nombre</span></div>
+                        <div class="mockup-input"><span class="mockup-placeholder">Código FONASA o nombre de la prestación</span></div>
                       </div>
                       <div class="filtro-mockup">
                         <div class="filtro-label-mockup">Área</div>
@@ -187,7 +187,7 @@
                         <div class="panel-title-mockup panel-title-fila">
                           <span>Seleccionadas</span>
                           <span class="mockup-botones-panel">
-                            <span class="mockup-btn-pill-borde mockup-btn-pill-verde"><i class="fa-solid fa-plus"></i> Agregar todas (265)</span>
+                            <span class="mockup-btn-pill-borde mockup-btn-pill-verde"><i class="fa-solid fa-plus"></i> Agregar todas (274)</span>
                             <span class="mockup-btn-pill-borde mockup-btn-pill-rojo"><i class="fa-solid fa-trash"></i> Limpiar selección</span>
                           </span>
                         </div>
@@ -285,7 +285,7 @@
                     <div class="tips-col">
                       <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Demanda:</strong> cantidad de atenciones proyectadas para esta prestación al año.</div>
                       <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Días al año disponibles:</strong> n° de días disponibles al año para operar.</div>
-                      <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Tiempo procedimiento (min):</strong> minutos sugeridos por procedimiento, puedes cambiarlo. El cambio se guarda solo en este proyecto.</div>
+                      <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Tiempo procedimiento (min):</strong> minutos sugeridos por procedimiento, puedes cambiarlo. El cambio se guarda solo en tu proyecto.</div>
                       <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Disponibilidad (%):</strong> porcentaje de disponibilidad real del equipo para esta prestación.</div>
                       <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Jornada laboral (hrs):</strong> horas efectivas de operación al día.</div>
                     </div>
@@ -330,10 +330,10 @@
                     <div class="mockup-res-block">
                       <div class="mockup-section-title">Recintos requeridos</div>
                       <div class="mockup-pill-container">
-                        <div class="mockup-pill">Pabellón mayor <strong>3</strong></div>
+                        <div class="mockup-pill">Pabellón mayor <strong>2</strong></div>
                         <div class="mockup-pill">Pabellón menor <strong>1</strong></div>
-                        <div class="mockup-pill">Cubículo UCI <strong>6</strong></div>
-                        <div class="mockup-pill">Cubículo UTI <strong>4</strong></div>
+                        <div class="mockup-pill">Cubículo UCI <strong>1</strong></div>
+                        <div class="mockup-pill">Cubículo UTI <strong>1</strong></div>
                       </div>
                     </div>
                     <div class="mockup-res-block mockup-res-blanco">
@@ -382,7 +382,7 @@
 
                 <!-- PASO 5 -->
                 <article v-else-if="slide === 4" key="paso-5" id="paso-5" class="slide slide-rrhh">
-                  <div class="slide-tag">Parte 2 · Recursos humanos</div>
+                  <div class="slide-tag">Parte 2 · Restricción operativa de recursos humanos</div>
                   <div class="paso-header">
                     <div class="paso-num paso-num-rrhh">Paso 5</div>
                     <div class="paso-icon paso-icon-rrhh"><i class="fa-solid fa-id-badge"></i></div>
@@ -394,7 +394,7 @@
                   <div class="rrhh-intro">
                     <i class="fa-solid fa-people-group rrhh-intro-icon"></i>
                     <p class="rrhh-intro-desc">
-                      <strong>¿Para qué sirve esta parte?</strong> Un equipo solo sirve si hay alguien que lo use: un pabellón necesita cirujano/a, anestesiólogo/a y arsenalera/o.
+                      <strong>¿Para qué sirve esta parte?</strong> Un equipo médico solo sirve si hay alguien que lo use: un pabellón necesita cirujano/a, anestesiólogo/a y arsenalera/o.
                       Con el personal que ingreses, el sistema calcula qué parte de la demanda alcanza a cubrir, cuántos equipos se pueden usar realmente y cuántas personas faltan.
                     </p>
                   </div>
@@ -418,7 +418,7 @@
                           <span>Cantidad de personas</span>
                           <span>Jornada semanal (hrs)</span>
                           <span>Semanas efectivas al año</span>
-                          <span>% de jornada para este equipo</span>
+                          <span>% de jornada asignada al equipo</span>
                           <span>Horas disponibles al año</span>
                         </div>
                         <div class="mockup-params-row mockup-grid-rrhh mockup-params-row-mid mockup-fila-aplicar">
@@ -460,14 +460,21 @@
                     </div>
                   </div>
                   <div class="paso-tips">
-                    <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> Aprieta los perfiles que trabajan en el recinto para agregar su fila; si lo vuelves a apretar, se quita. ¿Falta un perfil? Usa <strong>+ Perfil nuevo</strong>.</div>
-                    <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> Los recintos aparecen abiertos. Haz clic en el nombre de uno para cerrarlo.</div>
-                    <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Jornada semanal:</strong> horas a la semana de cada persona. Se elige entre 44, 33, 22 y 11.</div>
-                    <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Semanas efectivas al año:</strong> las que trabaja de verdad, descontando vacaciones y permisos. Por ejemplo, 48.</div>
-                    <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>% de jornada para este equipo:</strong> si una persona reparte su tiempo entre dos recintos, pon, por ejemplo, 50 en cada uno.</div>
-                    <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Horas disponibles al año</strong> se calcula sola: personas × jornada × semanas × %.</div>
-                    <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> ¿Mismo valor para todos los perfiles? Escríbelo en la fila <strong>Mismo valor para todos</strong> y aprieta <strong>Aplicar</strong>.</div>
-                    <div class="tip"><i class="fa-solid fa-triangle-exclamation tip-icon tip-warn"></i> Si no aparece ningún recinto, vuelve al paso 2 y revisa que elegiste prestaciones.</div>
+                    <!-- Izquierda: qué significa cada columna, en el mismo orden de la tabla -->
+                    <div class="tips-col">
+                      <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Cantidad de personas:</strong> cuántas personas de ese perfil trabajan en el recinto.</div>
+                      <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Jornada semanal (hrs):</strong> horas a la semana de cada persona. Se elige entre 44, 33, 22 y 11.</div>
+                      <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Semanas efectivas al año:</strong> las que trabaja de verdad, descontando vacaciones y permisos. Por ejemplo, 48.</div>
+                      <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>% de jornada asignada al equipo:</strong> si una persona reparte su tiempo entre dos recintos, pon, por ejemplo, 50 en cada uno.</div>
+                      <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Horas disponibles al año:</strong> se calcula sola: personas × jornada × semanas × %.</div>
+                    </div>
+                    <!-- Derecha: atajos y avisos -->
+                    <div class="tips-col">
+                      <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> Aprieta los perfiles que trabajan en el recinto para agregar su fila; si lo vuelves a apretar, se quita. ¿Falta un perfil? Usa <strong>+ Perfil nuevo</strong>.</div>
+                      <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> Los recintos aparecen abiertos. Haz clic en el nombre de uno para cerrarlo.</div>
+                      <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> ¿Un dato es igual para todos los perfiles? Escríbelo 1 sola vez en la fila <strong>Mismo valor para todos</strong> y haz clic en <strong>Aplicar</strong>.</div>
+                      <div class="tip"><i class="fa-solid fa-triangle-exclamation tip-icon tip-warn"></i> Si no aparece ningún recinto, vuelve al paso 2 y revisa que elegiste prestaciones.</div>
+                    </div>
                   </div>
                 </article>
 
@@ -490,7 +497,7 @@
                       </div>
                       <div class="modo-card">
                         <div class="modo-chip modo-chip-punt"><i class="fa-solid fa-stopwatch"></i> Puntual</div>
-                        <p>Participa <strong>solo en algunos momentos</strong>. Por ejemplo, un médico que pasa visita en UCI algunas veces al día.</p>
+                        <p>Participa <strong>solo en algunos momentos</strong>. Por ejemplo, un médico que pasa de visita en UCI algunas veces al día.</p>
                       </div>
                     </div>
 
@@ -611,18 +618,24 @@
                       </div>
                     </div>
 
-                    <div class="mockup-table">
-                      <div class="mockup-table-head mockup-grid-equipos">
-                        <span>Equipo</span><span>Sin restricción</span><span>Con restricción</span><span>Diferencia</span>
+                    <div class="mockup-res-block mockup-res-blanco">
+                      <div class="mockup-eq-cabecera">
+                        <span class="mockup-eq-titulo"><i class="fa-solid fa-chevron-up"></i> Equipamiento <span class="acc-num">52 cambian de 63</span></span>
+                        <span class="mockup-eq-check"><span class="mockup-checkbox"></span> Mostrar todos los equipos</span>
                       </div>
-                      <div class="mockup-table-row mockup-grid-equipos">
-                        <span class="mockup-row-name">Máquina de anestesia</span><span>3</span><span>2</span><span class="mockup-dif">−1</span>
-                      </div>
-                      <div class="mockup-table-row mockup-grid-equipos">
-                        <span class="mockup-row-name">Mesa quirúrgica</span><span>3</span><span>2</span><span class="mockup-dif">−1</span>
-                      </div>
-                      <div class="mockup-table-row mockup-grid-equipos">
-                        <span class="mockup-row-name">Camilla URPA</span><span>6</span><span>4</span><span class="mockup-dif">−2</span>
+                      <div class="mockup-table">
+                        <div class="mockup-table-head mockup-grid-equipos">
+                          <span>Equipo</span><span>Tipo</span><span>Sin restricción</span><span>Con restricción</span>
+                        </div>
+                        <div class="mockup-table-row mockup-grid-equipos">
+                          <span>Analizador de oxígeno ambiental</span><span>Tipo 6</span><span>4</span><span class="mockup-con-restr">0</span>
+                        </div>
+                        <div class="mockup-table-row mockup-grid-equipos">
+                          <span>Bomba de aspiración quirúrgica con carro</span><span>Tipo 6</span><span>11</span><span class="mockup-con-restr">3</span>
+                        </div>
+                        <div class="mockup-table-row mockup-grid-equipos">
+                          <span>Camilla de recuperación con barandas</span><span>Tipo 5</span><span>6</span><span class="mockup-con-restr">2</span>
+                        </div>
                       </div>
                     </div>
                     <div class="mockup-btn-row">
@@ -630,13 +643,21 @@
                       <div class="mockup-btn mockup-btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</div>
                     </div>
                   </div>
-                  <div class="paso-tips">
-                    <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> Cada tarjeta compara dos números: la <strong>necesidad tecnológica</strong> (la del paso 4) y lo que se puede usar <strong>con el personal actual</strong>.</div>
-                    <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Personal que falta:</strong> cuántas personas habría que sumar, por perfil, para cubrir toda la demanda.</div>
-                    <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Prestaciones no cubiertas:</strong> atenciones al año que no se alcanzan a hacer con el personal actual.</div>
-                    <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> En <strong>Ver detalle por recinto y equipo</strong> aparece <strong>α</strong>, la parte de la demanda que se alcanza a cubrir, y el perfil que limita. <em>Sin restricción</em> quiere decir que el personal alcanza.</div>
-                    <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> Las camillas de URPA también se ajustan, porque dependen de los pabellones.</div>
-                    <div class="tip"><i class="fa-solid fa-lightbulb tip-icon tip-warn"></i> Prueba cambiar el personal en el paso 5 y vuelve a ver los resultados. Así sabes cuánta gente contratar para cubrir toda la demanda.</div>
+                   <div class="paso-tips">
+                    <!-- Izquierda: tarjetas de arriba -->
+                    <div class="tips-col">
+                      <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> Cada tarjeta compara dos números: la <strong>necesidad tecnológica</strong> (la del paso 4) y lo que se puede usar <strong>con el personal actual</strong>.</div>
+                      <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Personal que falta:</strong> cuántas personas habría que sumar, por perfil, para cubrir toda la demanda.</div>
+                      <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Prestaciones no cubiertas:</strong> atenciones al año que no se alcanzan a hacer con el personal actual.</div>
+                      <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> En <strong>Ver detalle por recinto y equipo</strong> aparece <strong>α</strong>, la parte de la demanda que se alcanza a cubrir, y el perfil que limita. <em>Sin restricción</em> quiere decir que el personal alcanza.</div>
+                    </div>
+                    <!-- Derecha: tabla de equipamiento -->
+                    <div class="tips-col">
+                      <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Equipamiento:</strong> compara cada equipo sin y con restricción de personal. Al lado del título dice cuántos equipos cambian, por ejemplo <em>52 cambian de 63</em>.</div>
+                      <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> Al principio solo aparecen los equipos que cambian. Marca <strong>Mostrar todos los equipos</strong> para ver la lista completa.</div>
+                      <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> Las camillas de URPA también se ajustan, porque dependen de los pabellones.</div>
+                      <div class="tip"><i class="fa-solid fa-lightbulb tip-icon tip-warn"></i> Prueba cambiar el personal en el paso 5 y vuelve a ver los resultados. Así sabes cuánta gente contratar para cubrir toda la demanda.</div>
+                    </div>
                   </div>
                 </article>
 
@@ -784,7 +805,7 @@ const pestana = ref('lectura')
 
 // Video del manual: completar UNA de las dos opciones
 const VIDEO_YOUTUBE_ID = ''  // solo el ID de YouTube, ej: 'AbC123xYz'
-const VIDEO_MP4 = '/__v2/modulo_eph/docs/manual_video.mp4'  // .mp4 subido al servidor, junto a los PDF de la Biblioteca
+const VIDEO_MP4 = '/__v2/modulo_eph/docs/tutorial_manual.mp4'  // .mp4 subido al servidor, junto a los PDF de la Biblioteca
 
 const flujoGeneral = [
   { icon: 'fa-solid fa-plus-circle',     label: 'Crear proyecto',          id: 'paso-1' },
@@ -799,9 +820,9 @@ const flujoGeneral = [
 
 const preguntas = [
   { p: '¿Por qué en el paso 7 hay menos equipos que en el paso 4?',
-    r: 'El paso 4 calcula los equipos suponiendo que hay todo el personal necesario. El paso 7 usa el personal que ingresaste: si no alcanza para cubrir toda la demanda, tampoco se pueden usar todos los equipos.' },
+    r: 'El paso 4 calcula los equipos suponiendo que hay todo el personal necesario. El paso 7 usa el personal que ingresaste: si no alcanza para cubrir toda la demanda, habrán equipos médicos sin utilizar.' },
   { p: '¿Qué significa «Sin restricción» en un recinto?',
-    r: 'Que el personal de ese recinto alcanza para toda la demanda (α = 1), así que no se pierde ningún equipo.' },
+    r: 'Que el personal de ese recinto alcanza para toda la demanda (α = 1), así que todos los equipos médicos del proyecto se utilizarán.' },
   { p: '¿Por qué no puedo cambiar el tiempo de Día Cama UCI o UTI?',
     r: 'Porque una cama se ocupa el día completo. El tiempo queda fijo en 1440 minutos (24 horas) para que el cálculo de cubículos sea correcto.' },
   { p: 'Cambié el tiempo de procedimiento, ¿afecta a otros proyectos?',
@@ -851,8 +872,7 @@ function cerrarSesion() {
 
 /* ===================== Página ===================== */
 .manual-page { background: $color-fondo; flex: 1; }
-.manual-content { width: 100%; max-width: 1320px; margin: 28px auto 56px; padding: 0 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; }
-
+.manual-content { width: 100%; max-width: 1480px; margin: 28px auto 56px; padding: 0 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; }
 .hero { background: $color-secundario; position: relative; padding: 38px 48px; overflow: hidden; text-align: center; }
 .hero-compact { padding: 28px 48px; }
 .hero-bg { position: absolute; inset: 0; background: url('@/assets/img/mac.jpg') center/cover no-repeat; }
@@ -918,13 +938,13 @@ function cerrarSesion() {
 .slide-rrhh .slide-tag { color: $color-secundario; }
 
 .carrusel-flecha {
-  position: absolute; top: 64px; z-index: 5; width: 40px; height: 40px; border-radius: 50%;
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; width: 54px; height: 54px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  background: #fff; border: 1px solid $color-borde; color: $color-primario; font-size: 0.9rem;
+  background: #fff; border: 1px solid $color-borde; color: $color-primario; font-size: 1.25rem;
   box-shadow: 0 4px 14px rgba(0,30,45,.18); cursor: pointer; transition: transform .15s, box-shadow .15s, opacity .15s;
-  &.izquierda { left: -16px; }
-  &.derecha { right: -16px; }
-  &:hover:not(:disabled) { transform: scale(1.07); box-shadow: 0 6px 18px rgba(0,30,45,.25); }
+  &.izquierda { left: -24px; }
+  &.derecha { right: -24px; }
+  &:hover:not(:disabled) { transform: translateY(-50%) scale(1.08); box-shadow: 0 6px 18px rgba(0,30,45,.25); }
   &:disabled { opacity: .35; cursor: default; }
   &:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(42,159,214,0.4); }
 }
@@ -1117,8 +1137,12 @@ function cerrarSesion() {
 .mockup-table { display: flex; flex-direction: column; border: 1px solid $color-borde; border-radius: 10px; overflow: hidden; }
 .mockup-table-head { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; background: #e9f1f6; padding: 7px 12px; font-size: 0.74rem; font-weight: 700; color: $color-primario; gap: 8px; }
 .mockup-table-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; padding: 8px 12px; gap: 8px; align-items: center; border-top: 1px solid $color-borde; font-size: 0.84rem; }
-.mockup-grid-equipos { grid-template-columns: 2fr 1fr 1fr 1fr; }
-.mockup-dif { color: #b45309; font-weight: 700; }
+.mockup-grid-equipos { grid-template-columns: 2.4fr 0.8fr 1fr 1fr; span:not(:first-child) { text-align: center; } }
+.mockup-con-restr { color: #b86e00; font-weight: 700; }
+.mockup-eq-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.mockup-eq-titulo { font-weight: 700; color: $color-primario; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 8px; i { font-size: 0.75rem; } .acc-num { font-size: 0.8rem; font-weight: 600; } }
+.mockup-eq-check { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; color: $color-primario; }
+.mockup-checkbox { width: 13px; height: 13px; border: 1.5px solid #9ca3af; border-radius: 3px; background: #fff; }
 .mockup-actions { display: flex; gap: 6px; }
 .mockup-chip { display: inline-block; background: rgba(0,60,88,0.08); color: $color-primario; border-radius: 999px; padding: 3px 10px; font-size: 0.76rem; font-weight: 600; }
 
@@ -1136,7 +1160,7 @@ function cerrarSesion() {
 .guide-title { font-size: 1.05rem; font-weight: 700; color: $color-primario; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
 .guide-desc { margin: 0 0 12px; color: $color-texto-secundario; font-size: 0.88rem; }
 .navbar-guide-row { display: flex; flex-direction: column; gap: 10px; }
-.navbar-guide-item { display: flex; align-items: center; gap: 12px; p { margin: 0; font-size: 0.84rem; color: $color-texto-secundario; } }
+.navbar-guide-item { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 14px; > :first-child { justify-self: start; } p { margin: 0; font-size: 0.84rem; color: $color-texto-secundario; } }
 .mockup-session { display: inline-flex; align-items: center; gap: 6px; background: rgba(0,60,88,0.06); border: 1.5px solid rgba(0,60,88,0.18); border-radius: 999px; padding: 4px 10px 4px 8px; color: $color-primario; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
 .mockup-btn-logout { opacity: 0.7; margin-left: 2px; }
 
@@ -1148,8 +1172,8 @@ function cerrarSesion() {
 
 /* ===================== Video ===================== */
 .video-card { width: 100%; max-width: 960px; align-self: center; box-sizing: border-box; background: #fff; border-radius: 14px; padding: 16px; border: 1px solid $color-borde; box-shadow: 0 8px 18px $color-sombra-suave; display: flex; flex-direction: column; gap: 14px; }
-.video-wrap { width: 100%; border-radius: 10px; overflow: hidden; }
-.video-wrap video { display: block; width: 100%; height: auto; }
+.video-wrap { width: 100%; border-radius: 10px; overflow: hidden; background: #fff; }
+.video-wrap video { display: block; width: 100%; height: auto; background: #fff; border: 0; outline: none; }
 .video-wrap iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
 .video-placeholder { aspect-ratio: 16 / 9; background: #0b1f2a; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: rgba(255,255,255,0.7); font-weight: 600; i { font-size: 3.5rem; opacity: 0.6; } }
 .video-desc { margin: 0; text-align: center; color: $color-texto-secundario; }
@@ -1163,6 +1187,6 @@ function cerrarSesion() {
 }
 @media (max-width: 760px) {
   .slide { padding: 20px 26px; }
-  .carrusel-flecha { top: 54px; &.izquierda { left: -10px; } &.derecha { right: -10px; } }
+  .carrusel-flecha { width: 44px; height: 44px; font-size: 1rem; &.izquierda { left: -12px; } &.derecha { right: -12px; } }
 }
 </style>

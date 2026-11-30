@@ -212,7 +212,7 @@ function cerrarSesion() {
 .hero-sub { font-size: 14px; color: rgba(255,255,255,0.6); max-width: 700px; line-height: 1.5; margin: 0; }
 
 .proyectos-page { background: $color-fondo; flex: 1; }
-.proyectos-content { max-width: 1100px; margin: 32px auto 72px auto; padding: 0 24px; display: flex; flex-direction: column; gap: 24px; }
+.proyectos-content { max-width: 1280px; margin: 32px auto 72px auto; padding: 0 24px; display: flex; flex-direction: column; gap: 24px; }
 .proyectos-header { text-align: left; }
 
 .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
@@ -240,12 +240,12 @@ function cerrarSesion() {
   background: #fff; border-radius: 16px; padding: 24px;
   box-shadow: 0 10px 22px $color-sombra-suave; border: 1px solid $color-borde;
 }
-.panel-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
-.panel-actions { position: relative; display: flex; align-items: center; gap: 16px; }
+.panel-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+.panel-actions { position: relative; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .panel-title { margin: 0; font-size: 1.2rem; color: $color-texto-principal; }
 .panel-hint { margin: 4px 0 0; font-size: 0.9rem; color: $color-texto-secundario; }
 
-.sort-control { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: $color-texto-secundario; }
+.sort-control { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: $color-texto-secundario; white-space: nowrap; }
 .sort-select {
   padding: 6px 12px; border: 1px solid $color-borde; border-radius: 8px;
   font-size: 0.9rem; color: $color-texto-principal; background: #fff; cursor: pointer;
@@ -255,7 +255,7 @@ function cerrarSesion() {
 .filtro-tipo { display: flex; gap: 8px; }
 .btn-filtro {
   background: rgba(0,60,88,0.06); color: $color-primario; border: 1.5px solid rgba(0,60,88,0.2);
-  border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+  border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 0.85rem; cursor: pointer; white-space: nowrap;
   &:hover { background: rgba(0,60,88,0.12); }
 }
 .btn-filtro-active { background: $color-primario; color: #fff; border-color: $color-primario; }
@@ -274,7 +274,7 @@ function cerrarSesion() {
 
 .btn-primary {
   background: $color-primario; color: #fff; border: none; border-radius: 10px;
-  padding: 10px 18px; font-weight: 600; cursor: pointer;
+  padding: 10px 18px; font-weight: 600; cursor: pointer; white-space: nowrap;
   &:hover { background: mix(#fff, $color-primario, 8%); }
 }
 

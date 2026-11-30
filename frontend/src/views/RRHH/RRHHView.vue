@@ -49,33 +49,113 @@
             <i class="fa-solid dotacion-chevron" :class="dotacionAbierta ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
           </button>
           <div v-show="dotacionAbierta" class="dotacion-panel">
-            <p class="dotacion-desc">Personal sugerido por especialidad y recinto, como referencia para completar la dotación. Los valores están redondeados al entero superior.</p>
-            <div class="tabla-scroll">
+            <p class="dotacion-desc">
+              Personal sugerido por recinto, como referencia para completar la dotación.
+              En pabellones son personas, redondeadas al entero superior; en UCI y UTI, los perfiles que indica FONASA para cada prestación.
+            </p>
+            <div class="dotacion-filtros" role="group" aria-label="Filtrar por especialidad">
+              <button v-for="f in filtrosDotacion" :key="f" type="button" class="chip-filtro"
+                :class="{ activo: filtroDotacion === f }" :aria-pressed="filtroDotacion === f"
+                @click="filtroDotacion = f">{{ f }}</button>
+            </div>
+            <!-- Pabellones: tabla de personas por recinto (en UCI y UTI se muestra solo el detalle de abajo) -->
+            <div v-if="!seccionesEspeciales.includes(filtroDotacion)" class="tabla-scroll">
               <table class="tabla-dotacion">
                 <thead>
                   <tr>
-                    <th>Especialidad</th>
-                    <th>Recinto</th>
-                    <th class="col-num">Cirujanos</th>
-                    <th class="col-num">Anestesistas</th>
-                    <th class="col-num">Arsenaleras</th>
-                    <th class="col-num">Total</th>
+                    <th rowspan="2">Perfil</th>
+                    <th v-for="g in gruposVisibles" :key="g.grupo" :colspan="g.span" class="col-num th-grupo">{{ g.grupo }}</th>
+                  </tr>
+                  <tr>
+                    <th v-for="c in columnasVisibles" :key="c.grupo + c.recinto" class="col-num th-recinto">
+                      {{ c.recinto }}<span v-if="c.nota" class="th-nota">{{ c.nota }}</span>
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
-                  <template v-for="esp in dotacionSugerida" :key="esp.especialidad">
-                    <tr v-for="(fila, i) in esp.filas" :key="esp.especialidad + fila.recinto">
-                      <td v-if="i === 0" :rowspan="esp.filas.length" class="td-especialidad">{{ esp.especialidad }}</td>
-                      <td>{{ fila.recinto }}</td>
-                      <td class="col-num">{{ entero(fila.cirujanos) }}</td>
-                      <td class="col-num">{{ entero(fila.anestesistas) }}</td>
-                      <td class="col-num">{{ entero(fila.arsenaleras) }}</td>
-                      <td class="col-num td-total">{{ entero(fila.cirujanos) + entero(fila.anestesistas) + entero(fila.arsenaleras) }}</td>
-                    </tr>
-                  </template>
+                  <tr v-for="p in perfilesVisibles" :key="p">
+                    <td class="td-perfil">{{ p }}</td>
+                    <td v-for="c in columnasVisibles" :key="c.grupo + c.recinto" class="col-num">{{ valorDotacion(c, c.valores[p]) }}</td>
+                  </tr>
+                  <tr class="fila-total">
+                    <td class="td-perfil">Total</td>
+                    <td v-for="c in columnasVisibles" :key="c.grupo + c.recinto" class="col-num">
+                      {{ totalDotacion(c) }}<span v-if="c.medicos" class="th-nota">{{ decimal(c.medicos) }} médicos</span>
+                    </td>
+                  </tr>
                 </tbody>
               </table>
             </div>
+
+            <!-- UCI y UTI: prestaciones y perfiles según FONASA -->
+            <div v-if="filtroDotacion === 'UCI y UTI'" class="upc-detalle">
+              <div v-for="r in detalleUPC" :key="r.recinto" class="upc-card">
+                <div class="upc-card-head">
+                  <h4 class="upc-card-titulo">{{ r.recinto }}</h4>
+                  <span class="upc-card-resumen">{{ r.resumen }}</span>
+                </div>
+                <div class="upc-tabla-head">
+                  <span>Prestación</span>
+                  <span>Perfiles y cantidad según FONASA</span>
+                </div>
+                <!-- Se ven unas 4 prestaciones; el resto con la barra de desplazamiento -->
+                <div class="upc-lista">
+                  <div v-for="pr in r.prestaciones" :key="pr.codigo" class="upc-fila">
+                    <div class="upc-prestacion">
+                      <span class="upc-codigo">{{ pr.codigo }}</span>
+                      <span class="upc-nombre">{{ pr.nombre }}</span>
+                    </div>
+                    <div class="upc-perfiles">
+                      <span v-for="pf in pr.perfiles" :key="pf" class="upc-chip">{{ pf }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rendimiento: tiempos de cirugía y cirugías por día según especialidad -->
+            <div v-if="filtroDotacion === 'Rendimiento'" class="rend-seccion">
+              <p class="upc-faltan">
+                <strong>¿Cómo se usa?</strong> La <strong>duración</strong> es el tiempo de cirujano por cirugía, sin inducción ni post anestesia.
+                El <strong>rendimiento por hora de pabellón</strong> indica cuántas cirugías caben en las horas de quirófano disponibles, y el
+                <strong>rendimiento por hora de cirujano</strong> sirve para calcular las horas de cirujano necesarias (n.º de cirugías ÷ rendimiento).
+              </p>
+              <!-- Dos tablas del mismo alto: cabeceras iguales y las filas se estiran para emparejar -->
+              <div class="rend-grid">
+                <div class="rend-tabla rend-tabla-actividad">
+                  <div class="rend-fila rend-cabecera">
+                    <span>Actividad</span>
+                    <span class="col-num">Duración</span>
+                    <span class="col-num">Rendimiento</span>
+                  </div>
+                  <div class="rend-cuerpo">
+                    <div v-for="a in rendimientoActividades" :key="a.actividad" class="rend-fila">
+                      <span class="rend-nombre">{{ a.actividad }}</span>
+                      <span class="col-num">{{ a.duracion }}</span>
+                      <span class="col-num">{{ a.rendimiento }}</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="rend-tabla rend-tabla-especialidad">
+                  <div class="rend-fila rend-cabecera">
+                    <span>Especialidad</span>
+                    <span class="col-num">Cirugías por día</span>
+                  </div>
+                  <div class="rend-cuerpo">
+                    <div v-for="e in rendimientoEspecialidades" :key="e.especialidad" class="rend-fila">
+                      <span class="rend-nombre">{{ e.especialidad }}</span>
+                      <span class="col-num">{{ e.cirugias }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <ul class="rend-notas">
+                <li>Cirugías por día: rendimiento diario en horario institucional, para las especialidades con mayor tiempo de cirugía.</li>
+                <li>En los establecimientos de alta complejidad de la red e institutos, se evalúa según ocupación.</li>
+              </ul>
+            </div>
+
+            <p class="dotacion-fuente">Fuente: {{ fuenteDotacion }}</p>
           </div>
         </section>
 
@@ -117,7 +197,7 @@
                         <th>Cantidad de personas</th>
                         <th>Jornada semanal (hrs)</th>
                         <th>Semanas efectivas al año</th>
-                        <th>% de jornada para este perfil</th>
+                        <th>% de jornada asignada al equipo</th>
                         <th>Horas disponibles al año</th>
                         <th></th>
                       </tr>
@@ -196,7 +276,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import AppLayout from '@/layouts/AppLayout.vue'
@@ -228,20 +308,116 @@ const cargandoRecintos = ref(true)
 const dotacion = ref({})
 const masivo = ref({})
 const abiertos = ref({})
-// Dotación sugerida: valores del estudio por especialidad y recinto.
-// Se muestran como enteros, redondeados hacia arriba (1,86 → 2).
+// ---------- Dotación sugerida (datos de referencia del estudio) ----------
 const dotacionAbierta = ref(false)
-const dotacionSugerida = [
-  { especialidad: 'Oftalmología', filas: [
-    { recinto: 'Pabellón menor', cirujanos: 1.86, anestesistas: 0.91, arsenaleras: 0.98 },
-    { recinto: 'Pabellón mayor', cirujanos: 1.94, anestesistas: 0.97, arsenaleras: 1.00 },
-  ] },
-  { especialidad: 'Gastroenterología', filas: [
-    { recinto: 'Pabellón menor', cirujanos: 1.84, anestesistas: 0.95, arsenaleras: 1.00 },
-    { recinto: 'Pabellón mayor', cirujanos: 2.53, anestesistas: 1.00, arsenaleras: 0.99 },
-  ] },
+
+// Filas de la tabla: un perfil por fila
+const perfilesDotacion = ['Médico cirujano', 'Anestesista', 'Arsenalera', 'Enfermera', 'TENS', 'Cardiólogo', 'Hemodinamista', 'Nefrólogo', 'Tecnólogo médico']
+
+// Columnas: una por recinto.
+// 'entero': pabellones, personas redondeadas hacia arriba (1,86 → 2).
+// 'decimal': UCI y UTI, promedio por prestación con 2 decimales; el total viene del estudio.
+const columnasDotacion = [
+  { especialidad: 'Oftalmología', grupo: 'Oftalmología', recinto: 'Pabellón menor', tipo: 'entero',
+    valores: { 'Médico cirujano': 1.86, 'Anestesista': 0.91, 'Arsenalera': 0.98 } },
+  { especialidad: 'Oftalmología', grupo: 'Oftalmología', recinto: 'Pabellón mayor', tipo: 'entero',
+    valores: { 'Médico cirujano': 1.94, 'Anestesista': 0.97, 'Arsenalera': 1.00 } },
+  { especialidad: 'Gastroenterología', grupo: 'Gastroenterología', recinto: 'Pabellón menor', tipo: 'entero',
+    valores: { 'Médico cirujano': 1.84, 'Anestesista': 0.95, 'Arsenalera': 1.00 } },
+  { especialidad: 'Gastroenterología', grupo: 'Gastroenterología', recinto: 'Pabellón mayor', tipo: 'entero',
+    valores: { 'Médico cirujano': 2.53, 'Anestesista': 1.00, 'Arsenalera': 0.99 } },
+  { especialidad: 'UCI y UTI', grupo: 'UPC', recinto: 'Cubículo UCI', nota: '12 de 26 prestaciones con dato', tipo: 'decimal', total: 3.83, medicos: 1.75,
+    valores: { 'Médico cirujano': 0.67, 'Anestesista': 0.25, 'Cardiólogo': 0.33, 'Hemodinamista': 0.33, 'Nefrólogo': 0.17, 'Enfermera': 0.67, 'TENS': 0.92, 'Tecnólogo médico': 0.33, 'Arsenalera': 0.17 } },
+  { especialidad: 'UCI y UTI', grupo: 'UPC', recinto: 'Cubículo UTI', nota: '7 de 18 prestaciones con dato', tipo: 'decimal', total: 2.71, medicos: 1.43,
+    valores: { 'Médico cirujano': 0.86, 'Anestesista': 0.29, 'Nefrólogo': 0.29, 'Enfermera': 0.57, 'TENS': 0.57, 'Arsenalera': 0.14 } },
 ]
+
+// Filtro: una especialidad a la vez (parte en la primera) y al final la sección Rendimiento
+const filtrosDotacion = [...new Set(columnasDotacion.map(c => c.especialidad)), 'Rendimiento']
+// Secciones que no muestran la tabla de personas por recinto
+const seccionesEspeciales = ['UCI y UTI', 'Rendimiento']
+const fuenteDotacion = computed(() => filtroDotacion.value === 'Rendimiento'
+  ? 'MINSAL, RPE N.º 32 «Cirugías Mayores y Mayores Ambulatorias».'
+  : 'FONASA, Catálogo de Prestaciones V3.0 (diciembre 2017).')
+const filtroDotacion = ref(filtrosDotacion[0])
+const columnasVisibles = computed(() => columnasDotacion.filter(c => c.especialidad === filtroDotacion.value))
+// Solo los perfiles que tienen dato en alguna de las columnas visibles
+const perfilesVisibles = computed(() => perfilesDotacion.filter(p => columnasVisibles.value.some(c => c.valores[p] !== undefined)))
+// Agrupa columnas seguidas del mismo grupo para la primera fila del encabezado
+const gruposVisibles = computed(() => columnasVisibles.value.reduce((grupos, c) => {
+  const ultimo = grupos[grupos.length - 1]
+  if (ultimo && ultimo.grupo === c.grupo) ultimo.span++
+  else grupos.push({ grupo: c.grupo, span: 1 })
+  return grupos
+}, []))
+
+// Detalle de UCI y UTI: prestaciones y perfiles según el catálogo FONASA 2017
+const PERFILES_CARDIO = ['1 Cardiólogo', '1 Hemodinamista', '1 Enfermera', '1 Tecnólogo médico']
+const PRESTACIONES_UPC = {
+  '1701014': { nombre: 'Instalación de catéter Swan-Ganz o similar', perfiles: [...PERFILES_CARDIO, '2 TENS'] },
+  '1701037': { nombre: 'Punción subclavia o yugular con catéter (CVC)', perfiles: [...PERFILES_CARDIO, '2 TENS'] },
+  '1701035': { nombre: 'Colocación de sonda marcapaso transitorio', perfiles: [...PERFILES_CARDIO, '1 TENS'] },
+  '1701011': { nombre: 'Sondeo cardíaco izquierdo y derecho', perfiles: [...PERFILES_CARDIO, '2 TENS'] },
+  '1302072': { nombre: 'Traqueostomía', perfiles: ['2 Cirujanos', '1 Anestesista', '1 Arsenalera'] },
+  '1901126': { nombre: 'Instalación de catéter para peritoneodiálisis', perfiles: ['2 Cirujanos', '1 Anestesista', '1 Arsenalera'] },
+  '1707027': { nombre: 'Broncoaspiración por sonda traqueobronquial', perfiles: ['1 Cirujano', '1 Anestesista', '1 Enfermera'] },
+  '1901028': { nombre: 'Hemodiálisis con bicarbonato (incluye traslado)', perfiles: ['1 Nefrólogo', '1 Enfermera', '1 TENS'] },
+  '1901025': { nombre: 'Peritoneodiálisis por sesión', perfiles: ['1 Nefrólogo', '1 Enfermera', '1 TENS'] },
+  '1707021': { nombre: 'Laringotraqueobroncoscopía con fibroscopio', perfiles: ['1 Cirujano', '1 Enfermera'] },
+  '1701045': { nombre: 'Ecocardiograma bidimensional Doppler color', perfiles: ['1 Cirujano', '1 TENS'] },
+  '1101003': { nombre: 'Punción lumbar', perfiles: ['1 Cirujano', '1 TENS'] },
+  '404004':  { nombre: 'Ecografía como apoyo a cirugía o procedimiento', perfiles: ['Multiespecialidad'] },
+}
+const conCodigos = codigos => codigos.map(codigo => ({ codigo, ...PRESTACIONES_UPC[codigo] }))
+const detalleUPC = [
+  {
+    recinto: 'Cubículo UCI',
+    resumen: 'Prestaciones con personal en FONASA',
+    prestaciones: conCodigos(['1701014', '1701037', '1701035', '1701011', '1302072', '1901126', '1707027', '1901028', '1901025', '1707021', '1701045', '1101003', '404004']),
+  },
+  {
+    recinto: 'Cubículo UTI',
+    resumen: 'Prestaciones con personal en FONASA',
+    prestaciones: conCodigos(['1901126', '1707027', '1901028', '1901025', '1707021', '1701045', '1101003', '404004']),
+  },
+]
+
+// Rendimiento quirúrgico (MINSAL, RPE N.º 32)
+const rendimientoActividades = [
+  { actividad: 'Cirugía menor por hora de médico', duracion: '30 min', rendimiento: '2 cirugías menores por hora de cirujano' },
+  { actividad: 'Cirugía mayor por hora de pabellón', duracion: '120 min', rendimiento: '0,5 cirugía mayor por hora de pabellón' },
+  { actividad: 'Horas de cirujano por cirugía mayor', duracion: '120 min × 2 cirujanos', rendimiento: '0,25 cirugía mayor por hora de cirujano' },
+  { actividad: 'Cirugía ambulatoria por hora de pabellón', duracion: '60 min', rendimiento: '1 cirugía ambulatoria por hora de pabellón' },
+  { actividad: 'Horas de cirujano por cirugía ambulatoria', duracion: '60 min × 2 cirujanos', rendimiento: '0,5 cirugía ambulatoria por hora de cirujano' },
+  { actividad: 'Cirugía obstétrica por hora de pabellón', duracion: '60 min', rendimiento: '1 cirugía obstétrica por hora de pabellón' },
+  { actividad: 'Horas de obstetra por cirugía obstétrica', duracion: '60 min', rendimiento: '1 cirugía obstétrica por hora de obstetra' },
+]
+const rendimientoEspecialidades = [
+  { especialidad: 'Cirugía general', cirugias: '3 a 5' },
+  { especialidad: 'Cirugía cardiovascular', cirugias: '2 a 3' },
+  { especialidad: 'Cirugía máxilofacial', cirugias: '3 a 5' },
+  { especialidad: 'Cirugía de tórax', cirugias: '2 a 3' },
+  { especialidad: 'Traumatología', cirugias: '3 a 5' },
+  { especialidad: 'Neurocirugía', cirugias: '2 a 3' },
+  { especialidad: 'Otorrinolaringología', cirugias: '3 a 5' },
+  { especialidad: 'Oftalmología', cirugias: '3 a 5' },
+  { especialidad: 'Obstetricia y ginecología', cirugias: '3 a 5' },
+  { especialidad: 'Ginecología', cirugias: '3 a 5' },
+  { especialidad: 'Urología', cirugias: '3 a 5' },
+  { especialidad: 'Odontología', cirugias: '3 a 5' },
+  { especialidad: 'Resto de especialidades', cirugias: '3 a 5' },
+]
+
 function entero(x) { return Math.ceil(Number(x) - 1e-9) }
+function decimal(x) { return Number(x).toLocaleString('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }
+function valorDotacion(c, x) {
+  if (x === undefined) return '—'
+  return c.tipo === 'entero' ? entero(x) : decimal(x)
+}
+function totalDotacion(c) {
+  if (c.tipo === 'decimal') return decimal(c.total)
+  return Object.values(c.valores).reduce((s, x) => s + entero(x), 0)
+}
 
 function valoresMasivos() {
   return { personas: null, jornada: 44, semanas: SEMANAS_DEFECTO, porcentaje: PORCENTAJE_DEFECTO }
@@ -281,6 +457,18 @@ function tieneGrupo(recintoId, nombre) {
 function posicionPerfil(nombre) {
   const i = categorias.value.findIndex(c => c.nombre === nombre)
   return i === -1 ? categorias.value.length : i
+}
+
+
+// Compara nombres sin tildes, mayúsculas, espacios de más ni terminación de género:
+// "Psicólogo" = "psicologo", "Cirujano/a" = "cirujano", "Enfermera/o" = "enfermera"
+function normalizarNombre(t) {
+  return String(t)
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/\s*\/\s*(a|o|as|os)\b/g, '')
+    .replace(/\s*\((a|o)\)/g, '')
+    .trim().replace(/\s+/g, ' ')
 }
 
 function nuevaFila(nombre) {
@@ -378,12 +566,22 @@ async function crearPerfil(nombre) {
   }
 }
 
-// "+ Perfil nuevo": pide el nombre, lo crea en el catálogo y agrega su fila
+// "+ Perfil nuevo": pide el nombre; si ya existe (aunque cambien tildes o mayúsculas) usa ese,
+// si no, lo crea en el catálogo. Después agrega su fila.
 async function agregarPerfilNuevo(recintoId) {
-  const nombre = window.prompt('Nombre del perfil nuevo (por ejemplo: Técnico/a Paramédico/a):')
-  if (nombre === null) return
-  const perfil = await crearPerfil(nombre)
-  if (!perfil) return
+  const escrito = window.prompt('Nombre del perfil nuevo (por ejemplo: Técnico/a Paramédico/a):')
+  if (escrito === null) return
+  const nombre = escrito.trim().replace(/\s+/g, ' ')
+  if (!nombre) return
+
+  let perfil = categorias.value.find(c => normalizarNombre(c.nombre) === normalizarNombre(nombre))
+  if (perfil) {
+    alert(`El perfil «${perfil.nombre}» ya existe; se usará ese.`)
+  } else {
+    perfil = await crearPerfil(nombre)
+    if (!perfil) return
+  }
+
   if (tieneGrupo(recintoId, perfil.nombre)) {
     alert(`El perfil «${perfil.nombre}» ya está en este recinto.`)
     return
@@ -423,10 +621,10 @@ async function cargarDotacion() {
 
 // Guarda la dotación de todos los recintos.
 // Con seguir = true pasa a la pantalla de tiempos por prestación.
-let guardando = false
+const guardando = ref(false)
 async function guardarYContinuar(seguir = false) {
   const uid = authStore.usuarioId
-  if (guardando) return
+  if (guardando.value) return
   if (!proyectoId.value || !uid) {
     alert('No hay un proyecto activo o una sesión iniciada.')
     return
@@ -454,7 +652,7 @@ async function guardarYContinuar(seguir = false) {
       })
     }
   }
-  guardando = true
+  guardando.value = true
   try {
     const resp = await fetch(`${API}/rrhh.php?action=guardar`, {
       method: 'POST',
@@ -466,12 +664,12 @@ async function guardarYContinuar(seguir = false) {
       alert(data.error || 'No se pudo guardar la dotación de RRHH.')
       return
     }
-    if (seguir) router.push(`/tiempos-prestacion/${proyectoId.value}`)
+    if (seguir) await router.push(`/tiempos-prestacion/${proyectoId.value}`)
     else alert('Dotación de RRHH guardada correctamente.')
   } catch (e) {
     alert('Error de conexión al guardar la dotación de RRHH.')
   } finally {
-    guardando = false
+    guardando.value = false
   }
 }
 
@@ -627,12 +825,63 @@ onMounted(async () => {
 }
 .dotacion-icono { font-size: 1rem; }
 .dotacion-chevron { font-size: 0.8rem; opacity: 0.6; margin-left: 6px; }
-.dotacion-panel { background: #fff; border: 1px solid $color-borde; border-radius: 12px; padding: 16px 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); display: flex; flex-direction: column; gap: 10px; }
-.dotacion-desc { margin: 0; font-size: 0.88rem; color: $color-texto-secundario; }
-.tabla-dotacion { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-.tabla-dotacion th { text-align: left; font-weight: 700; color: $color-primario; padding: 10px 12px; border-bottom: 2px solid #ddeaf4; }
-.tabla-dotacion td { padding: 10px 12px; border-bottom: 1px solid $color-borde; color: $color-primario; font-variant-numeric: tabular-nums; }
+.dotacion-panel { background: #fff; border: 1px solid $color-borde; border-radius: 12px; padding: 16px 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); display: flex; flex-direction: column; gap: 12px; }
+.dotacion-desc { margin: 0; font-size: 0.88rem; color: $color-texto-secundario; line-height: 1.5; }
+.dotacion-filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-filtro {
+  background: #fff; color: $color-primario; border: 1.5px solid #7fc8e8; border-radius: 999px;
+  padding: 5px 14px; font-family: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+  &:hover { background: #e4eff6; }
+  &.activo { background: $color-primario; color: #fff; border-color: $color-primario; }
+  &:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(42,159,214,0.3); }
+}
+.tabla-dotacion { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.tabla-dotacion th { text-align: left; font-weight: 700; color: $color-primario; padding: 8px 10px; border-bottom: 2px solid #ddeaf4; vertical-align: bottom; }
+.tabla-dotacion th.th-grupo { border-bottom: 1px solid #ddeaf4; font-size: 0.84rem; }
+.tabla-dotacion th.th-recinto { font-size: 0.82rem; font-weight: 600; }
+.tabla-dotacion td { padding: 7px 10px; border-bottom: 1px solid $color-borde; color: $color-primario; font-variant-numeric: tabular-nums; }
 .tabla-dotacion .col-num { text-align: center; }
-.tabla-dotacion td.td-especialidad { font-weight: 600; vertical-align: top; }
-.tabla-dotacion td.td-total { font-weight: 700; }
+.tabla-dotacion td.td-perfil { font-weight: 600; white-space: nowrap; }
+.tabla-dotacion .fila-total td { font-weight: 700; background: #f3f8fb; border-bottom: none; }
+.th-nota { display: block; font-size: 0.72rem; font-weight: 500; color: $color-texto-secundario; }
+.tabla-dotacion td.td-perfil { text-align: left; }
+.dotacion-fuente { margin: 0; padding-top: 10px; border-top: 1px solid $color-borde; font-size: 0.8rem; color: $color-texto-secundario; }
+
+/* Detalle UCI y UTI */
+.upc-detalle { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.upc-card { border: 1px solid $color-borde; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; background: #fff; }
+.upc-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.upc-card-titulo { margin: 0; font-size: 1rem; font-weight: 700; color: $color-primario; }
+.upc-card-resumen { background: #e4eff6; color: $color-primario; border-radius: 999px; padding: 3px 12px; font-size: 0.78rem; font-weight: 600; }
+.upc-tabla-head, .upc-fila { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 12px; }
+.upc-tabla-head { background: #f3f8fb; border-radius: 8px; padding: 8px 10px; font-size: 0.78rem; font-weight: 700; color: $color-primario; }
+.upc-lista {
+  max-height: 292px; overflow-y: auto; padding-right: 6px;
+  scrollbar-width: thin; scrollbar-color: #9fbfd3 #eef3f6;
+  &::-webkit-scrollbar { width: 8px; }
+  &::-webkit-scrollbar-track { background: #eef3f6; border-radius: 999px; }
+  &::-webkit-scrollbar-thumb { background: #9fbfd3; border-radius: 999px; }
+}
+.upc-fila { padding: 10px; border-bottom: 1px solid $color-borde; align-items: start; &:last-child { border-bottom: none; } }
+.upc-prestacion { display: flex; flex-direction: column; gap: 2px; }
+.upc-codigo { font-size: 0.75rem; color: $color-texto-secundario; font-variant-numeric: tabular-nums; }
+.upc-nombre { font-size: 0.86rem; color: $color-primario; line-height: 1.35; }
+.upc-perfiles { display: flex; flex-wrap: wrap; gap: 5px; }
+.upc-chip { background: #eef3f6; color: $color-primario; border-radius: 6px; padding: 2px 8px; font-size: 0.76rem; font-weight: 600; white-space: nowrap; }
+.upc-faltan { margin: 0; background: #f3f8fb; border-radius: 8px; padding: 10px 12px; font-size: 0.78rem; line-height: 1.5; color: $color-texto-secundario; strong { color: $color-primario; } }
+
+/* Rendimiento */
+.rend-seccion { display: flex; flex-direction: column; gap: 14px; }
+.rend-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+.rend-tabla { display: flex; flex-direction: column; border-top: 1px solid #d1d5db; font-size: 0.8rem; color: $color-primario; }
+.rend-cuerpo { flex: 1; display: flex; flex-direction: column; }
+.rend-fila { display: grid; align-items: center; gap: 10px; padding: 0 10px; border-bottom: 1px solid $color-borde; font-variant-numeric: tabular-nums; }
+.rend-cuerpo .rend-fila { flex: 1; min-height: 36px; }
+.rend-cabecera { height: 40px; font-weight: 700; font-size: 0.82rem; border-bottom: 2px solid #ddeaf4; }
+.rend-tabla-actividad .rend-fila { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr) minmax(0, 1.45fr); }
+.rend-tabla-especialidad .rend-fila { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+.rend-nombre { font-weight: 600; }
+.rend-tabla .col-num { text-align: center; }
+.rend-notas { margin: 0; padding-left: 18px; font-size: 0.78rem; line-height: 1.6; color: $color-texto-secundario; }
+@media (max-width: 1000px) { .upc-detalle, .rend-grid { grid-template-columns: 1fr; } }
 </style>

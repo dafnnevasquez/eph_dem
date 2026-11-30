@@ -69,7 +69,7 @@ import AppLayout from '@/layouts/AppLayout.vue'
 const router = useRouter()
 const authStore = useAuthStore()
 // Video subido al servidor, en la misma carpeta que los PDF de la Biblioteca
-const VIDEO_MP4 = '/__v2/modulo_eph/docs/explicacioneph.mp4'
+const VIDEO_MP4 = '/__v2/modulo_eph/docs/queeseleph.mp4'
 
 function cerrarSesion() {
   authStore.logout()
