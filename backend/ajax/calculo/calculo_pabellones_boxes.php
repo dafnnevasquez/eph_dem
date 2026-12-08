@@ -38,7 +38,7 @@ const EPHDEM_IDS_URGENCIA = [
     50, 51, 54, 57, 58, 59, 60, 61, 65, 67, 68, 70, 71, 73, 74, 76, 78,
     79, 80, 81, 82, 85, 86, 87, 88, 90, 91, 94, 95, 96, 97, 98, 99, 100,
     101, 102, 103, 104, 107, 108, 109, 110, 111, 112, 113, 115, 116, 117,
-    118, 122, 128, 129, 130, 145, 147, 148,
+    118, 122, 128, 129, 130, 145, 147, 148, 217, 223, 225, 235, 239, 241, 253, 
 ];
 
 // IDs de prestaciones "Dia Cama" — las UNICAS que habilitan el
@@ -171,6 +171,8 @@ function SIGEM_EPHDEM_CERRADA_GuardarDemanda(mysqli $conn, int $proyecto_id, arr
  * 4) Calculo de PABELLONES (urgencia + electivo)
  *    Lee la demanda guardada, aplica EEMM por prestacion, persiste la
  *    fraccion en requerimiento_calculado, suma por pool y redondea.
+ *    Tiempo de procedimiento: el del proyecto (procedimiento_tiempo); si
+ *    esta vacio, el del catalogo. Boxes UPC siguen con TP fijo 1440.
  * ------------------------------------------------------------------- */
 function SIGEM_EPHDEM_CERRADA_CalcularPabellones(mysqli $conn, int $proyecto_id): array {
     $sql = "SELECT pd.id_registro,
@@ -179,7 +181,8 @@ function SIGEM_EPHDEM_CERRADA_CalcularPabellones(mysqli $conn, int $proyecto_id)
                    pd.dias_laborales,
                    pd.disponibilidad,
                    pd.jornada_efectiva,
-                   p.tiempo_procedimiento, p.recinto_base_id
+                   COALESCE(pd.procedimiento_tiempo, p.tiempo_procedimiento) AS tiempo_procedimiento,
+                   p.recinto_base_id
             FROM " . EPHDEM_TBL_DEMANDA . " pd
             INNER JOIN " . EPHDEM_TBL_PRESTACIONES . " p
                     ON p.id_prestacion = pd.prestacion_id

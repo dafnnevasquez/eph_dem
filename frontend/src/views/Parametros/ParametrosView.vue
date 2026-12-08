@@ -15,6 +15,9 @@
         <div class="tooltip-flecha"></div>
       </div>
 
+      <!-- Pantalla de espera mientras se calcula -->
+      <PantallaEspera :visible="calculando" titulo="Calculando el equipamiento" mensaje="Calculando pabellones, boxes y equipos…" icono="fa-solid fa-hospital" />
+
       <main class="parametros-content">
         <header class="parametros-header">
           <div class="nav-bar">
@@ -37,7 +40,7 @@
             <div class="calculadora-wrapper" ref="calculadoraRef">
               <button type="button" class="calculadora-toggle" :aria-expanded="mostrarCalculadora" @click="mostrarCalculadora = !mostrarCalculadora">
                 <span class="calculadora-icono"><i class="fa-solid fa-calculator"></i></span>
-                <span class="calculadora-texto">Calculadora de días cama para UPC</span>
+                <span class="calculadora-texto">Calculadora Atención Cerrada Pabellones</span>
                 <i class="fa-solid fa-chevron-down calculadora-chevron" :class="{ 'is-open': mostrarCalculadora }"></i>
               </button>
               <section class="calculadora-panel" :class="{ 'is-open': mostrarCalculadora }">
@@ -78,12 +81,16 @@
             <span class="instruccion-icon-circle"><i class="fa-solid fa-circle-info"></i></span>
             <span class="instruccion-texto">
               Completa las variables para cada prestación seleccionada. En el símbolo <span class="info-icon info-icon--demo" aria-hidden="true">i</span>
-              podrás ver las características de cada parámetro. Para UPC, usa la calculadora para obtener los días cama.
+              podrá ver las características de cada parámetro. Para Atención Cerrada Pabellón, usa la calculadora para obtener los pabellones y sus equipos.
             </span>
           </div>
         </header>
 
-        <section v-if="filas.length === 0" class="panel-vacio">
+        <section v-if="cargandoFilas" class="panel-vacio panel-cargando">
+          <p><i class="fa-solid fa-spinner fa-spin"></i> Cargando prestaciones del proyecto…</p>
+        </section>
+
+        <section v-else-if="filas.length === 0" class="panel-vacio">
           <p>No hay prestaciones seleccionadas para parametrizar.</p>
           <button class="btn-secundario" @click="router.push('/prestaciones')">Volver a prestaciones</button>
         </section>
@@ -100,6 +107,39 @@
                   <th>Disponibilidad (%) <span class="info-icon" :data-tooltip="infoTexts.disponibilidad" @mouseenter="mostrarTooltip" @mouseleave="ocultarTooltip">i</span></th>
                   <th>Jornada laboral (hrs) <span class="info-icon" :data-tooltip="infoTexts.jornadaLaboral" @mouseenter="mostrarTooltip" @mouseleave="ocultarTooltip">i</span></th>
                 </tr>
+                <tr class="fila-aplicar">
+                  <th class="aplicar-etiqueta">Mismo valor para todos</th>
+                  <th>
+                    <div class="aplicar-celda">
+                      <input v-model.number="masivo.demanda" type="number" min="0" step="1" placeholder="0" />
+                      <button type="button" class="btn-aplicar" @click="aplicarATodos('demanda')">Aplicar</button>
+                    </div>
+                  </th>
+                  <th>
+                    <div class="aplicar-celda">
+                      <input v-model.number="masivo.diasAnuales" type="number" min="1" max="366" step="1" />
+                      <button type="button" class="btn-aplicar" @click="aplicarATodos('diasAnuales')">Aplicar</button>
+                    </div>
+                  </th>
+                  <th>
+                    <div class="aplicar-celda">
+                      <input v-model.number="masivo.tiempoProcedimiento" type="number" min="0" step="1" placeholder="60" />
+                      <button type="button" class="btn-aplicar" @click="aplicarATodos('tiempoProcedimiento')">Aplicar</button>
+                    </div>
+                  </th>
+                  <th>
+                    <div class="aplicar-celda">
+                      <input v-model.number="masivo.disponibilidad" type="number" min="0" max="100" step="1" />
+                      <button type="button" class="btn-aplicar" @click="aplicarATodos('disponibilidad')">Aplicar </button>
+                    </div>
+                  </th>
+                  <th>
+                    <div class="aplicar-celda">
+                      <input v-model.number="masivo.jornadaLaboral" type="number" min="0" max="24" step="0.5" />
+                      <button type="button" class="btn-aplicar" @click="aplicarATodos('jornadaLaboral')">Aplicar</button>
+                    </div>
+                  </th>
+                </tr>
               </thead>
               <tbody>
                 <tr v-for="fila in filas" :key="fila.id">
@@ -109,7 +149,7 @@
                   </td>
                   <td><input v-model.number="fila.demanda" type="number" min="0" step="1" :class="{ 'input-error': erroresCeldas.has(`${fila.id}-demanda`) }" @input="limpiarError(fila.id, 'demanda')" /></td>
                   <td><input v-model.number="fila.diasAnuales" type="number" min="1" max="366" step="1" :class="{ 'input-error': erroresCeldas.has(`${fila.id}-diasAnuales`) }" @input="limpiarError(fila.id, 'diasAnuales')" /></td>
-                  <td><input v-model.number="fila.tiempoProcedimiento" type="number" min="0" step="1" :class="{ 'input-error': erroresCeldas.has(`${fila.id}-tiempoProcedimiento`) }" @input="limpiarError(fila.id, 'tiempoProcedimiento')" /></td>
+                  <td><input v-model.number="fila.tiempoProcedimiento" type="number" min="0" step="1" :disabled="esDiaCama(fila)" :title="esDiaCama(fila) ? 'Día cama: siempre 1440 min (24 h)' : ''" :class="{ 'input-error': erroresCeldas.has(`${fila.id}-tiempoProcedimiento`) }" @input="limpiarError(fila.id, 'tiempoProcedimiento')" /></td>
                   <td><input v-model.number="fila.disponibilidad" type="number" min="0" max="100" step="1" :class="{ 'input-error': erroresCeldas.has(`${fila.id}-disponibilidad`) }" @input="limpiarError(fila.id, 'disponibilidad')" /></td>
                   <td><input v-model.number="fila.jornadaLaboral" type="number" min="0" max="24" step="0.5" :class="{ 'input-error': erroresCeldas.has(`${fila.id}-jornadaLaboral`) }" @input="limpiarError(fila.id, 'jornadaLaboral')" /></td>
                 </tr>
@@ -122,7 +162,9 @@
                 <i class="fa-solid fa-triangle-exclamation"></i> {{ errorValidacion }}
               </div>
             </transition>
-            <button class="btn-principal" @click="guardarYCalcular"><i class="fa-solid fa-calculator"></i> Guardar y calcular</button>
+            <BotonGuardar class="btn-principal" :cargando="calculando" texto-cargando="Calculando…" @click="guardarYCalcular">
+              <i class="fa-solid fa-calculator"></i> Guardar y calcular
+            </BotonGuardar>
           </div>
         </section>
       </main>
@@ -135,6 +177,8 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import AppLayout from '@/layouts/AppLayout.vue'
+import BotonGuardar from '@/components/ui/BotonGuardar.vue'
+import PantallaEspera from '@/components/ui/PantallaEspera.vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -142,11 +186,15 @@ const authStore = useAuthStore()
 const PRESTACIONES_STORAGE_KEY = 'ephdem_prestaciones_seleccionadas'
 const PARAMETROS_STORAGE_KEY = 'ephdem_parametros_prestaciones'
 const MINUTOS_POR_HORA = 60
+// Día Cama UCI (149) y UTI (150): siempre 24 h
+const IDS_DIA_CAMA = [149, 150]
+const TP_DIA_CAMA = 1440
+function esDiaCama(fila) { return IDS_DIA_CAMA.includes(Number(fila.id)) }
 
 const infoTexts = {
   demanda: 'Cantidad de atenciones proyectadas para esta prestación en el período.',
   diasAnuales: 'Número de días disponibles al año para operar. Máximo 366 días.',
-  tiempoProcedimiento: 'Minutos que dura el procedimiento.',
+  tiempoProcedimiento: 'Minutos sugeridos por procedimiento (editable). Nota: día cama UCI/UTI equivale siempre a 1440 min.',
   disponibilidad: 'Porcentaje de disponibilidad real del equipo para esta prestación.',
   jornadaLaboral: 'Horas efectivas de operación al día. En atención cerrada normalmente 24.',
   calcCoeficienteTecnico: 'Número de camas UCI o UTI por cada 1.000 habitantes.',
@@ -162,6 +210,24 @@ const nombreProyectoActivo = ref('')
 const mostrarCalculadora = ref(false)
 const calculadoraRef = ref(null)
 const calc = ref({ coeficienteTecnico: null, puac: null, promedioEstancia: null })
+const cargandoFilas = ref(true) // true hasta que se carguen las prestaciones del proyecto
+const calculando = ref(false)   // true mientras el servidor calcula
+
+// Fila "Mismo valor para todos"
+const masivo = ref({ demanda: null, diasAnuales: 365, tiempoProcedimiento: null, disponibilidad: 100, jornadaLaboral: 24 })
+
+function aplicarATodos(campo) {
+  const valor = masivo.value[campo]
+  if (valor === null || valor === '' || Number.isNaN(Number(valor))) {
+    alert('Escribe primero el valor que quieres aplicar.')
+    return
+  }
+  for (const fila of filas.value) {
+    if (campo === 'tiempoProcedimiento' && esDiaCama(fila)) continue
+    fila[campo] = Number(valor)
+    limpiarError(fila.id, campo)
+  }
+}
 
 const diasCamaCalculados = computed(() => {
   const ct = Number(calc.value.coeficienteTecnico)
@@ -188,7 +254,7 @@ function crearFila(prestacion, parametrosGuardados) {
     nombre_prestacion: prestacion.nombre_prestacion,
     demanda: parametrosGuardados?.demanda ?? 0,
     diasAnuales: parametrosGuardados?.diasAnuales ?? 365,
-    tiempoProcedimiento: parametrosGuardados?.tiempoProcedimiento ?? prestacion.tiempo_procedimiento ?? MINUTOS_POR_HORA,
+    tiempoProcedimiento: IDS_DIA_CAMA.includes(Number(prestacion.id)) ? TP_DIA_CAMA : (parametrosGuardados?.tiempoProcedimiento ?? prestacion.tiempo_procedimiento ?? MINUTOS_POR_HORA),
     disponibilidad: parametrosGuardados?.disponibilidad ?? 100,
     jornadaLaboral: parametrosGuardados?.jornadaLaboral ?? 24,
   }
@@ -239,10 +305,9 @@ async function guardarYCalcular() {
   errorValidacion.value = ''
   const idProyectoActual = route.params.proyectoId || localStorage.getItem('ephdem_proyecto_activo')
   if (!idProyectoActual) { alert('No hay un proyecto activo.'); router.push('/crear-proyecto'); return }
+  if (calculando.value) return
   localStorage.setItem(PARAMETROS_STORAGE_KEY, JSON.stringify(filas.value))
-  const tpOverrides = {}
-  for (const fila of filas.value) tpOverrides[fila.id] = fila.tiempoProcedimiento
-  localStorage.setItem(`ephdem_tp_overrides_${idProyectoActual}`, JSON.stringify(tpOverrides))
+
   const payload = {
     proyecto_id: Number(idProyectoActual),
     filas: filas.value.map(fila => ({
@@ -251,16 +316,20 @@ async function guardarYCalcular() {
       dias_laborales: Number(fila.diasAnuales),
       disponibilidad: Number(fila.disponibilidad) / 100,
       jornada_efectiva: Number(fila.jornadaLaboral),
+      procedimiento_tiempo: Number(fila.tiempoProcedimiento),
     })),
   }
+  calculando.value = true
   try {
     const resp = await fetch(`${import.meta.env.VITE_API_BASE}/calcular_demanda.php`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
     const data = await resp.json()
     if (!data.ok) { alert('Error al calcular: ' + (data.error || '')); return }
     localStorage.setItem('ephdem_resultado_calculo', JSON.stringify(data.datos))
-    router.push(`/resultados/${idProyectoActual}`)
+    await router.push(`/resultados/${idProyectoActual}`)
   } catch (error) {
     alert('No se pudo conectar con el servidor de cálculo.')
+  } finally {
+    calculando.value = false
   }
 }
 
@@ -292,12 +361,11 @@ async function cargarDesdeServidor(proyectoId) {
         if (p.id_prestacion != null && p.tiempo_procedimiento != null) tiempoMap.set(p.id_prestacion, p.tiempo_procedimiento)
       }
     }
-    let tpOverrides = {}
-    try { const raw = localStorage.getItem(`ephdem_tp_overrides_${proyectoId}`); if (raw) tpOverrides = JSON.parse(raw) } catch (_) {}
+ 
     filas.value = json.datos.map(item => {
       const vals = item.valores
       const defs = item.defaults || {}
-      const tiempoProcedimiento = tpOverrides[item.id_prestacion] ?? tiempoMap.get(item.id_prestacion) ?? MINUTOS_POR_HORA
+      const tiempoProcedimiento = IDS_DIA_CAMA.includes(Number(item.id_prestacion)) ? TP_DIA_CAMA : (vals?.procedimiento_tiempo ?? tiempoMap.get(item.id_prestacion) ?? MINUTOS_POR_HORA)
       return {
         id: item.id_prestacion, codigo_fonasa: item.codigo_fonasa || '', nombre_prestacion: item.nombre_prestacion,
         demanda: vals?.demanda_anual ?? 0,
@@ -310,13 +378,17 @@ async function cargarDesdeServidor(proyectoId) {
   } catch (e) { alert('Error de red al intentar cargar datos del proyecto.') }
 }
 
-onMounted(() => {
+onMounted(async () => {
   nombreProyectoActivo.value = localStorage.getItem('ephdem_nombre_proyecto_activo') || 'Desconocido'
-  if (route.params.proyectoId) {
-    if (localStorage.getItem('ephdem_origen_edicion') === 'prestaciones') { localStorage.removeItem('ephdem_origen_edicion'); cargarDatos() }
-    else { cargarDesdeServidor(route.params.proyectoId) }
-  } else { cargarDatos() }
   document.addEventListener('pointerdown', cerrarCalculadoraSiCorresponde)
+  try {
+    if (route.params.proyectoId) {
+      if (localStorage.getItem('ephdem_origen_edicion') === 'prestaciones') { localStorage.removeItem('ephdem_origen_edicion'); cargarDatos() }
+      else { await cargarDesdeServidor(route.params.proyectoId) }
+    } else { cargarDatos() }
+  } finally {
+    cargandoFilas.value = false
+  }
 })
 onBeforeUnmount(() => { document.removeEventListener('pointerdown', cerrarCalculadoraSiCorresponde) })
 </script>
@@ -352,7 +424,7 @@ onBeforeUnmount(() => { document.removeEventListener('pointerdown', cerrarCalcul
 .instruccion-icon-circle { display: flex; align-items: center; justify-content: center; color: $color-primario; font-size: 1.4rem; flex: 0 0 auto; }
 .instruccion-texto { font-size: 1.05rem; color: $color-primario; line-height: 1.8; strong { font-weight: 700; } }
 .info-icon { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; margin-left: 6px; border-radius: 50%; background: rgba(0,60,88,0.14); color: $color-primario; font-size: 0.72rem; font-weight: 700; cursor: help; }
-.info-icon--demo { pointer-events: none; cursor: default; vertical-align: middle; } 
+.info-icon--demo { pointer-events: none; cursor: default; vertical-align: middle; }
 
 .calculadora-wrapper { position: relative; display: flex; flex-direction: column; align-items: flex-end; flex: 0 0 auto; }
 .calculadora-toggle { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border: 1.5px solid $color-primario; border-radius: 999px; background: rgba(0,60,88,0.06); color: $color-primario; font-weight: 700; font-size: 0.93rem; cursor: pointer; white-space: nowrap; &:hover { background: rgba(0,60,88,0.12); } }
@@ -372,11 +444,19 @@ onBeforeUnmount(() => { document.removeEventListener('pointerdown', cerrarCalcul
 
 .panel-vacio, .tabla-panel { background: #fff; border-radius: 16px; padding: 20px; border: 1px solid $color-borde; box-shadow: 0 10px 22px $color-sombra-suave; }
 .panel-vacio { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.panel-cargando { justify-content: center; color: $color-texto-secundario; p { margin: 0; display: flex; align-items: center; gap: 8px; } }
 .tabla-scroll { overflow-x: auto; }
+.tabla-parametros { width: 100%; border-collapse: collapse; }
 .tabla-parametros th { background: #e9f1f6; color: $color-primario; font-size: 0.9rem; font-weight: 700; padding: 10px 8px; text-align: left; white-space: nowrap; position: sticky; top: 0; }
 .tabla-parametros td input { width: 100%; padding: 8px 10px; border: 1px solid $color-borde; border-radius: 8px; background: #fff; font-weight: 500; color: $color-texto-principal; transition: border-color 0.2s ease; }
 .tabla-parametros td input.input-error { border-color: #e53935; background: #fff5f5; box-shadow: 0 0 0 2px rgba(229,57,53,0.18); animation: shake 0.35s ease; }
 .tabla-parametros td { padding: 10px 8px; border-bottom: 1px solid $color-borde; vertical-align: middle; }
+.tabla-parametros .fila-aplicar th { background: #f4f8fb; padding: 8px; position: static; font-weight: 600; }
+.tabla-parametros td input:disabled { background: #f1f5f9; color: $color-texto-secundario; cursor: not-allowed; }
+.aplicar-etiqueta { font-size: 0.8rem; color: rgba(0,60,88,0.75); }
+.aplicar-celda { display: flex; gap: 6px; align-items: center; input { width: 100%; min-width: 60px; padding: 6px 8px; border: 1px solid $color-borde; border-radius: 8px; font-size: 0.85rem; } }
+.btn-aplicar { flex: 0 0 auto; background: rgba(0,60,88,0.08); color: $color-primario; border: 1px solid rgba(0,60,88,0.2); border-radius: 8px; padding: 6px 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer; white-space: nowrap; &:hover { background: rgba(0,60,88,0.16); } }
+
 
 @keyframes shake {
   0% { transform: translateX(0); } 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); }

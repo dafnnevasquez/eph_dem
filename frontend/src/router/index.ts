@@ -49,11 +49,23 @@ const router = createRouter({
       meta: { requiresAuth: true },
     },
     {
+      path: '/tiempos-prestacion/:proyectoId?',
+      name: 'tiempos-prestacion',
+      component: () => import('@/views/RRHH/TiemposPrestacionView.vue'),
+      meta: { requiresAuth: true },
+    },
+    {
+      path: '/resultados-restriccion/:proyectoId?',
+      name: 'resultados-restriccion',
+      component: () => import('@/views/Resultados/ResultadosRestriccionView.vue'),
+      meta: { requiresAuth: true },
+    },
+    {
       path: '/rrhh/:proyectoId?',
       name: 'rrhh',
       component: () => import('@/views/RRHH/RRHHView.vue'),
       meta: { requiresAuth: true },
-    },
+    },    
     {
       path: '/equipos-oportunidad/:proyectoId?',
       name: 'equipos-oportunidad',
@@ -94,6 +106,18 @@ const router = createRouter({
       path: '/glosario',
       name: 'glosario',
       component: () => import('@/views/Glosario/GlosarioView.vue'),
+      meta: { requiresAuth: true },
+    },
+        {
+      path: '/biblioteca',
+      name: 'biblioteca',
+      component: () => import('@/views/biblioteca/BibliotecaView.vue'),
+      meta: { requiresAuth: true },
+    },
+    {
+      path: '/que-es-eph',
+      name: 'que-es-eph',
+      component: () => import('@/views/eph/QueEsEphView.vue'),
       meta: { requiresAuth: true },
     },
     {

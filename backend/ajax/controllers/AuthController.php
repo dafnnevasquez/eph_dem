@@ -35,10 +35,21 @@ class AuthController
         $usuario = mysqli_fetch_assoc($result);
         mysqli_stmt_close($stmt);
 
-        if (!$usuario) Response::error('Correo o contraseña incorrectos.', 401);
+        if (!$usuario) Response::error('No existe una cuenta registrada con ese correo.', 401);
 
-        $valida = password_verify($contrasena, $usuario['Contrasena']);
-        if (!$valida) Response::error('Correo o contraseña incorrectos.', 401);
+        // La contraseña puede estar encriptada (bcrypt) o, en cuentas antiguas, guardada sin encriptar
+        $guardada = (string) $usuario['Contrasena'];
+        $info     = password_get_info($guardada);
+
+        if (!empty($info['algo'])) {
+            // Encriptada: se verifica con el hash
+            $valida = password_verify($contrasena, $guardada);
+        } else {
+            // Sin encriptar: se compara el texto tal cual (hash_equals evita ataques por tiempo de respuesta)
+            $valida = hash_equals($guardada, $contrasena);
+        }
+
+        if (!$valida) Response::error('La contraseña es incorrecta.', 401);
 
         mysqli_close($conn);
 
