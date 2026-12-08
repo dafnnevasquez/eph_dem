@@ -6,9 +6,11 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
+error_log
 
 node_modules
 .DS_Store
+Thumbs.db
 dist
 dist-ssr
 coverage
@@ -42,19 +44,26 @@ __screenshots__/
 funciones_sigemuv_C_BaseDatos.php
 
 # Variables de entorno con datos sensibles
-.env.production
-.env.development
 .env
+.env.*
+!.env.example
+
+# Llaves y certificados
+*.pem
+*.key
+
+# Respaldos y volcados de la base de datos
+*.sql
+*.sql.gz
+*.bak
+*.zip
+
+# PHP
+backend/vendor/
 .phpunit.result.cache
 
+# Archivos .js generados por TypeScript
 *.vue.js
-
-backend/vendor/
-
-error_log
-
-*.vue.js
-
 frontend/src/main.js
 frontend/src/router/index.js
 frontend/src/stores/*.js
