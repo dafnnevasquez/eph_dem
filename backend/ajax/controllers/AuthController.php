@@ -26,7 +26,7 @@ class AuthController
 
         mysqli_set_charset($conn, 'utf8mb4');
 
-        $stmt = mysqli_prepare($conn, "SELECT ID_Usuario, Nombre, Correo, Contrasena FROM SIGEM_Usuarios WHERE Correo = ? LIMIT 1");
+        $stmt = mysqli_prepare($conn, "SELECT ID_Usuario, Nombre, Correo, Contrasena, Estado_Cuenta FROM SIGEM_Usuarios WHERE Correo = ? LIMIT 1");
         if (!$stmt) Response::error('Error interno del servidor.', 500);
 
         mysqli_stmt_bind_param($stmt, 's', $correo);
@@ -50,6 +50,20 @@ class AuthController
         }
 
         if (!$valida) Response::error('La contraseña es incorrecta.', 401);
+        
+        // Solo las cuentas activas pueden ingresar
+        $estado = strtolower(trim((string)($usuario['Estado_Cuenta'] ?? '')));
+
+        if ($estado !== 'activa') {
+            mysqli_close($conn);
+            if ($estado === 'pendiente') {
+                Response::error('Tu cuenta está pendiente de aprobación. Contacta a contacto@sigem-uv.cl.', 403);
+            }
+            if ($estado === 'rechazada') {
+                Response::error('Tu solicitud de cuenta fue rechazada. Contacta a contacto@sigem-uv.cl.', 403);
+            }
+            Response::error('Tu cuenta no está habilitada para ingresar.', 403);
+        }
 
         mysqli_close($conn);
 
