@@ -35,7 +35,9 @@
           <div class="instruccion-indicator">
             <span class="instruccion-icon-circle"><i class="fa-solid fa-circle-info"></i></span>
             <span class="instruccion-texto">
-              Completa las variables para cada prestación. Ningún campo puede quedar en 0 o vacío.
+              Completa las variables de cada prestación; ningún campo puede quedar en 0 o vacío.
+              Para repetir un valor en todas las filas, escríbelo en "Mismo valor para todos" y presiona <b>Enter</b>.
+              ¿Dudas con algún dato? Pasa el mouse por la <span class="info-icon info-icon--demo" aria-hidden="true">i</span>.
             </span>
           </div>
 
@@ -56,48 +58,48 @@
               <thead>
                 <tr>
                   <th>Prestación</th>
-                  <th>Demanda <span class="info-icon" :data-tooltip="infoTexts.demanda" @mouseenter="mostrarTooltip" @mouseleave="ocultarTooltip">i</span></th>
-                  <th>Días al año disponibles <span class="info-icon" :data-tooltip="infoTexts.diasLaborales" @mouseenter="mostrarTooltip" @mouseleave="ocultarTooltip">i</span></th>
-                  <th>Tiempo de procedimiento <span class="info-icon" :data-tooltip="infoTexts.tiempo" @mouseenter="mostrarTooltip" @mouseleave="ocultarTooltip">i</span></th>
-                  <th>N° simultáneas <span class="info-icon" :data-tooltip="infoTexts.nSimultaneas" @mouseenter="mostrarTooltip" @mouseleave="ocultarTooltip">i</span></th>
-                  <th>Disponibilidad (%) <span class="info-icon" :data-tooltip="infoTexts.disponibilidad" @mouseenter="mostrarTooltip" @mouseleave="ocultarTooltip">i</span></th>
-                  <th>Jornada laboral (hrs) <span class="info-icon" :data-tooltip="infoTexts.jornada" @mouseenter="mostrarTooltip" @mouseleave="ocultarTooltip">i</span></th>
+                  <th><span class="th-con-info"><span>Demanda</span><span class="info-icon" :data-tooltip="infoTexts.demanda" @mouseenter="mostrarTooltip" @mouseleave="ocultarTooltip">i</span></span></th>
+                  <th><span class="th-con-info"><span>Días al año disponibles</span><span class="info-icon" :data-tooltip="infoTexts.diasLaborales" @mouseenter="mostrarTooltip" @mouseleave="ocultarTooltip">i</span></span></th>
+                  <th><span class="th-con-info"><span>Tiempo de procedimiento (min)</span><span class="info-icon" :data-tooltip="infoTexts.tiempo" @mouseenter="mostrarTooltip" @mouseleave="ocultarTooltip">i</span></span></th>
+                  <th><span class="th-con-info"><span>N° simultáneas</span><span class="info-icon" :data-tooltip="infoTexts.nSimultaneas" @mouseenter="mostrarTooltip" @mouseleave="ocultarTooltip">i</span></span></th>
+                  <th><span class="th-con-info"><span>Disponibilidad (%)</span><span class="info-icon" :data-tooltip="infoTexts.disponibilidad" @mouseenter="mostrarTooltip" @mouseleave="ocultarTooltip">i</span></span></th>
+                  <th><span class="th-con-info"><span>Jornada laboral (hrs)</span><span class="info-icon" :data-tooltip="infoTexts.jornada" @mouseenter="mostrarTooltip" @mouseleave="ocultarTooltip">i</span></span></th>
                 </tr>
                                 <tr class="fila-aplicar">
                   <th class="aplicar-etiqueta">Mismo valor para todos</th>
                   <th>
                     <div class="aplicar-celda">
-                      <input v-model.number="masivo.demanda" type="number" min="0" step="1" placeholder="0" />
+                      <input v-model.number="masivo.demanda" type="number" min="0" step="1" placeholder="0" @keydown.enter.prevent="aplicarATodos('demanda')" />
                       <button type="button" class="btn-aplicar" @click="aplicarATodos('demanda')">Aplicar</button>
                     </div>
                   </th>
                   <th>
                     <div class="aplicar-celda">
-                      <input v-model.number="masivo.diasLaborales" type="number" min="1" max="366" step="1" />
+                      <input v-model.number="masivo.diasLaborales" type="number" min="1" max="366" step="1" @keydown.enter.prevent="aplicarATodos('diasLaborales')" />
                       <button type="button" class="btn-aplicar" @click="aplicarATodos('diasLaborales')">Aplicar</button>
                     </div>
                   </th>
                   <th>
                     <div class="aplicar-celda">
-                      <input v-model.number="masivo.tiempo" type="number" min="0" step="1" placeholder="20" />
+                      <input v-model.number="masivo.tiempo" type="number" min="0" step="1" placeholder="20" @keydown.enter.prevent="aplicarATodos('tiempo')" />
                       <button type="button" class="btn-aplicar" @click="aplicarATodos('tiempo')">Aplicar</button>
                     </div>
                   </th>
                   <th>
                     <div class="aplicar-celda">
-                      <input v-model.number="masivo.nSimultaneas" type="number" min="1" step="1" />
+                      <input v-model.number="masivo.nSimultaneas" type="number" min="1" step="1" @keydown.enter.prevent="aplicarATodos('nSimultaneas')" />
                       <button type="button" class="btn-aplicar" @click="aplicarATodos('nSimultaneas')">Aplicar</button>
                     </div>
                   </th>
                   <th>
                     <div class="aplicar-celda">
-                      <input v-model.number="masivo.disponibilidad" type="number" min="0" max="100" step="1" />
+                      <input v-model.number="masivo.disponibilidad" type="number" min="0" max="100" step="1" @keydown.enter.prevent="aplicarATodos('disponibilidad')" />
                       <button type="button" class="btn-aplicar" @click="aplicarATodos('disponibilidad')">Aplicar</button>
                     </div>
                   </th>
                   <th>
                     <div class="aplicar-celda">
-                      <input v-model.number="masivo.jornada" type="number" min="0" max="24" step="0.5" />
+                      <input v-model.number="masivo.jornada" type="number" min="0" max="24" step="0.5" @keydown.enter.prevent="aplicarATodos('jornada')" />
                       <button type="button" class="btn-aplicar" @click="aplicarATodos('jornada')">Aplicar</button>
                     </div>
                   </th>
@@ -437,6 +439,10 @@ function ocultarTooltip() { tooltipPosicion.value.visible = false }
 .td-area { font-size: 0.78rem; color: $color-texto-secundario; white-space: nowrap; }
 .td-eemm { font-weight: 700; color: $color-primario; text-align: center; }
 .info-icon { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; margin-left: 6px; border-radius: 50%; background: rgba(0,60,88,0.14); color: $color-primario; font-size: 0.72rem; font-weight: 700; cursor: help; }
+.info-icon--demo { pointer-events: none; cursor: default; vertical-align: middle; }
+/* Título y "i" juntos: el texto puede ocupar dos líneas y la "i" queda a su derecha, centrada */
+.th-con-info { display: flex; align-items: center; gap: 6px; line-height: 1.3; }
+.th-con-info .info-icon { margin-left: 0; flex: 0 0 auto; }
 .tooltip-flotante { position: fixed; z-index: 10000; pointer-events: none; }
 .tooltip-contenido { width: 240px; padding: 10px 14px; background: $color-primario; color: #fff; font-size: 0.85rem; font-weight: 500; border-radius: 8px; text-align: center; line-height: 1.5; box-shadow: 0 6px 16px rgba(0,0,0,0.2); }
 .tooltip-flecha { position: absolute; top: -7px; left: 7px; width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 7px solid $color-primario; }

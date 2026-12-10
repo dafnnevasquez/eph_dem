@@ -80,8 +80,9 @@
           <div class="instruccion-indicator">
             <span class="instruccion-icon-circle"><i class="fa-solid fa-circle-info"></i></span>
             <span class="instruccion-texto">
-              Completa las variables para cada prestación seleccionada. En el símbolo <span class="info-icon info-icon--demo" aria-hidden="true">i</span>
-              podrá ver las características de cada parámetro. Para Atención Cerrada Pabellón, usa la calculadora para obtener los pabellones y sus equipos.
+              Completa las variables de cada prestación. Para repetir un valor en todas las filas, escríbelo en "Mismo valor para todos" y presiona <b>Enter</b>.
+              ¿Dudas con algún dato? Pasa el mouse por la <span class="info-icon info-icon--demo" aria-hidden="true">i</span>.
+              En UCI y UTI, usa la calculadora para obtener los días cama.
             </span>
           </div>
         </header>
@@ -111,31 +112,31 @@
                   <th class="aplicar-etiqueta">Mismo valor para todos</th>
                   <th>
                     <div class="aplicar-celda">
-                      <input v-model.number="masivo.demanda" type="number" min="0" step="1" placeholder="0" />
+                      <input v-model.number="masivo.demanda" type="number" min="0" step="1" placeholder="0" @keydown.enter.prevent="aplicarATodos('demanda')" />
                       <button type="button" class="btn-aplicar" @click="aplicarATodos('demanda')">Aplicar</button>
                     </div>
                   </th>
                   <th>
                     <div class="aplicar-celda">
-                      <input v-model.number="masivo.diasAnuales" type="number" min="1" max="366" step="1" />
+                      <input v-model.number="masivo.diasAnuales" type="number" min="1" max="366" step="1" @keydown.enter.prevent="aplicarATodos('diasAnuales')" />
                       <button type="button" class="btn-aplicar" @click="aplicarATodos('diasAnuales')">Aplicar</button>
                     </div>
                   </th>
                   <th>
                     <div class="aplicar-celda">
-                      <input v-model.number="masivo.tiempoProcedimiento" type="number" min="0" step="1" placeholder="60" />
+                      <input v-model.number="masivo.tiempoProcedimiento" type="number" min="0" step="1" placeholder="60" @keydown.enter.prevent="aplicarATodos('tiempoProcedimiento')" />
                       <button type="button" class="btn-aplicar" @click="aplicarATodos('tiempoProcedimiento')">Aplicar</button>
                     </div>
                   </th>
                   <th>
                     <div class="aplicar-celda">
-                      <input v-model.number="masivo.disponibilidad" type="number" min="0" max="100" step="1" />
-                      <button type="button" class="btn-aplicar" @click="aplicarATodos('disponibilidad')">Aplicar </button>
+                      <input v-model.number="masivo.disponibilidad" type="number" min="0" max="100" step="1" @keydown.enter.prevent="aplicarATodos('disponibilidad')" />
+                      <button type="button" class="btn-aplicar" @click="aplicarATodos('disponibilidad')">Aplicar</button>
                     </div>
                   </th>
                   <th>
                     <div class="aplicar-celda">
-                      <input v-model.number="masivo.jornadaLaboral" type="number" min="0" max="24" step="0.5" />
+                      <input v-model.number="masivo.jornadaLaboral" type="number" min="0" max="24" step="0.5" @keydown.enter.prevent="aplicarATodos('jornadaLaboral')" />
                       <button type="button" class="btn-aplicar" @click="aplicarATodos('jornadaLaboral')">Aplicar</button>
                     </div>
                   </th>

@@ -790,7 +790,7 @@ onMounted(async () => {
 .chip-nuevo { border-style: dashed; color: rgba(0,60,88,0.75); }
 
 /* Fila "Mismo valor para todos" */
-.tabla-rrhh .fila-aplicar th { background: #eef5fa; padding: 8px 12px; font-weight: 600; }
+.tabla-rrhh .fila-aplicar th { background: #eef5fa; padding: 8px 16px; font-weight: 600; }
 .aplicar-etiqueta { font-size: 0.8rem; color: rgba(0,60,88,0.75); text-align: center; }
 .aplicar-celda { display: flex; gap: 6px; align-items: center; }
 .input-dotacion.input-mini { padding: 6px 8px; font-size: 0.85rem; min-width: 0; }
