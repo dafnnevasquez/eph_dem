@@ -1,5 +1,5 @@
 <template>
-  <span ref="raiz" class="infotip">
+  <span ref="raiz" class="infotip" @mouseenter="entrar" @mouseleave="salirMouse">
     <button
       ref="btn"
       type="button"
@@ -8,6 +8,8 @@
       :aria-expanded="abierto"
       :aria-label="titulo ? `Qué significa: ${titulo}` : 'Más información'"
       @click.stop="alternar"
+      @focus="entrar"
+      @blur="salirMouse"
     >i</button>
     <!-- Con "flotante" la ventanita se dibuja sobre toda la página, para que no la corte una tabla con scroll -->
     <Teleport to="body" :disabled="!flotante">
@@ -28,6 +30,7 @@
 
 <script setup>
 // Ícono "i" que abre una ventanita con una explicación.
+// Se abre al pasar el mouse (y se cierra al salir) o con un clic, que la deja fija hasta hacer clic afuera.
 // Uso: <InfoTip titulo="Permanente">El perfil está durante toda la prestación.</InfoTip>
 //   claro     -> ícono blanco, para fondos oscuros (pastillas azules)
 //   izquierda -> la ventanita se abre hacia la izquierda (cerca del borde derecho)
@@ -43,6 +46,7 @@ const props = defineProps({
 
 const ANCHO = 290
 const abierto = ref(false)
+const fija = ref(false)   // true si se abrió con clic: no se cierra al sacar el mouse
 const raiz = ref(null)
 const btn = ref(null)
 const pop = ref(null)
@@ -58,22 +62,41 @@ function ubicar() {
   posicion.value = { top: r.bottom + 8, left }
 }
 
+function abrir() {
+  if (props.flotante) ubicar()
+  abierto.value = true
+}
+function cerrar() {
+  abierto.value = false
+  fija.value = false
+}
+
+// Mouse encima: se abre. Mouse afuera: se cierra, salvo que se haya fijado con clic.
+function entrar() {
+  if (!abierto.value) abrir()
+}
+function salirMouse() {
+  if (!fija.value) cerrar()
+}
+
+// Clic: si estaba abierta por el mouse, la deja fija; si estaba fija, la cierra
 function alternar() {
-  abierto.value = !abierto.value
-  if (abierto.value && props.flotante) ubicar()
+  if (abierto.value && fija.value) { cerrar(); return }
+  if (!abierto.value) abrir()
+  fija.value = true
 }
 
 function cerrarSiAfuera(e) {
   if (!abierto.value) return
   if (raiz.value?.contains(e.target) || pop.value?.contains(e.target)) return
-  abierto.value = false
+  cerrar()
 }
 function cerrarConEscape(e) {
-  if (e.key === 'Escape') abierto.value = false
+  if (e.key === 'Escape') cerrar()
 }
 // La ventanita flotante no sigue al ícono, así que se cierra al hacer scroll o cambiar el tamaño
 function cerrarAlMover() {
-  if (props.flotante) abierto.value = false
+  if (props.flotante && abierto.value) cerrar()
 }
 
 onMounted(() => {
@@ -98,7 +121,7 @@ onBeforeUnmount(() => {
   width: 18px; height: 18px; padding: 0; border: none; border-radius: 50%;
   display: inline-flex; align-items: center; justify-content: center;
   background: rgba(0,60,88,0.14); color: $color-primario;
-  font-size: 0.72rem; font-weight: 700; font-family: Georgia, serif; font-style: italic; line-height: 1; cursor: pointer;
+  font-size: 0.72rem; font-weight: 700; font-family: Georgia, serif; font-style: italic; line-height: 1; cursor: help;
   &:hover { background: rgba(0,60,88,0.24); }
   &:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(42,159,214,0.35); }
 }

@@ -33,12 +33,14 @@
           <div class="instruccion-indicator">
             <span class="instruccion-icon-circle"><i class="fa-solid fa-circle-info"></i></span>
             <span class="instruccion-texto">
-              En cada recinto, aprieta los perfiles que trabajan ahí y completa cuántas personas hay,
-              su jornada semanal, las semanas efectivas al año y qué porcentaje de su jornada dedican
-              a este equipo. Usa "Aplicar" para poner el mismo valor en todas las filas.
-              Si el perfil que necesitas no está, aprieta "+ Perfil nuevo".
+              Aprieta los perfiles que trabajan en cada recinto y completa sus datos.
+              Para repetir un valor en todas las filas, escríbelo en "Mismo valor para todos" y presiona <b>Enter</b>.
+              ¿Falta un perfil? Aprieta "+ Perfil nuevo".
             </span>
           </div>
+          <span class="guia-pista">
+            ¿Dudas con algún dato? Pasa el mouse por la <span class="i-muestra">i</span>
+          </span>
         </header>
 
         <!-- Dotación sugerida (referencia, se abre y cierra) -->
@@ -249,13 +251,13 @@
                         <th class="aplicar-etiqueta">Mismo valor para todos</th>
                         <th>
                           <div class="aplicar-celda">
-                            <input v-model.number="masivo[recinto.id].personas" type="number" min="0" step="1" class="input-dotacion input-mini" placeholder="0" />
+                            <input v-model.number="masivo[recinto.id].personas" type="number" min="0" step="1" class="input-dotacion input-mini" placeholder="0" @keydown.enter.prevent="aplicarATodos(recinto.id, 'personas')" />
                             <button type="button" class="btn-aplicar" @click="aplicarATodos(recinto.id, 'personas')">Aplicar</button>
                           </div>
                         </th>
                         <th>
                           <div class="aplicar-celda">
-                            <select v-model.number="masivo[recinto.id].jornada" class="input-dotacion input-mini">
+                            <select v-model.number="masivo[recinto.id].jornada" class="input-dotacion input-mini" @keydown.enter.prevent="aplicarATodos(recinto.id, 'jornada')">
                               <option v-for="h in jornadasSemanales" :key="h" :value="h">{{ h }}</option>
                             </select>
                             <button type="button" class="btn-aplicar" @click="aplicarATodos(recinto.id, 'jornada')">Aplicar</button>
@@ -263,13 +265,13 @@
                         </th>
                         <th>
                           <div class="aplicar-celda">
-                            <input v-model.number="masivo[recinto.id].semanas" type="number" min="1" max="52" step="0.5" class="input-dotacion input-mini" placeholder="48" />
+                            <input v-model.number="masivo[recinto.id].semanas" type="number" min="1" max="52" step="0.5" class="input-dotacion input-mini" placeholder="48" @keydown.enter.prevent="aplicarATodos(recinto.id, 'semanas')" />
                             <button type="button" class="btn-aplicar" @click="aplicarATodos(recinto.id, 'semanas')">Aplicar</button>
                           </div>
                         </th>
                         <th>
                           <div class="aplicar-celda">
-                            <input v-model.number="masivo[recinto.id].porcentaje" type="number" min="1" max="100" step="1" class="input-dotacion input-mini" placeholder="100" />
+                            <input v-model.number="masivo[recinto.id].porcentaje" type="number" min="1" max="100" step="1" class="input-dotacion input-mini" placeholder="100" @keydown.enter.prevent="aplicarATodos(recinto.id, 'porcentaje')" />
                             <button type="button" class="btn-aplicar" @click="aplicarATodos(recinto.id, 'porcentaje')">Aplicar</button>
                           </div>
                         </th>
@@ -932,4 +934,11 @@ onMounted(async () => {
 .rend-tabla .col-num { text-align: center; }
 .rend-notas { margin: 0; padding-left: 18px; font-size: 0.78rem; line-height: 1.6; color: $color-texto-secundario; }
 @media (max-width: 1000px) { .upc-detalle, .rend-grid { grid-template-columns: 1fr; } }
+
+/* Pista "pasa el mouse por la i" */
+.guia-pista { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 0.85rem; color: rgba(0,60,88,0.75); background: #fff; border: 1px dashed #b8d0ef; border-radius: 999px; padding: 4px 12px; }
+.i-muestra {
+  width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(0,60,88,0.14); color: $color-primario; font-size: 0.72rem; font-weight: 700; font-family: Georgia, serif; font-style: italic;
+}
 </style>

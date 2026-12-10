@@ -39,6 +39,9 @@
             <div>
               <h2 class="section-title">Resultados con restricción de RRHH</h2>
               <p class="section-subtitle">Cuánto equipamiento se puede usar con el personal disponible y cuánto personal falta.</p>
+              <span class="guia-pista">
+                ¿Dudas con algún dato? Pasa el mouse por la <span class="i-muestra">i</span>
+              </span>
             </div>
             <div class="header-actions">
               <button class="btn-export btn-export-excel" type="button" :disabled="!resultado" @click="exportar('xls')"><i class="fa-solid fa-file-excel"></i> Excel</button>
@@ -159,13 +162,48 @@
                     <table class="tabla-res">
                       <thead>
                         <tr>
-                          <th>Perfil</th>
-                          <th>Horas requeridas al año</th>
-                          <th>Horas disponibles al año</th>
-                          <th>Suficiencia</th>
-                          <th>Personas</th>
-                          <th>Mínimo necesario</th>
-                          <th>Faltan</th>
+                          <th>
+                            <span class="th-con-info">
+                              <span>Perfil</span>
+                              <InfoTip titulo="Perfil" flotante>Tipo de profesional que participa en las prestaciones de este recinto.</InfoTip>
+                            </span>
+                          </th>
+                          <th>
+                            <span class="th-con-info">
+                              <span>Horas requeridas al año</span>
+                              <InfoTip titulo="Horas requeridas al año" flotante>Horas de este perfil que pide la demanda: suma de demanda × tiempo × φ de cada prestación.</InfoTip>
+                            </span>
+                          </th>
+                          <th>
+                            <span class="th-con-info">
+                              <span>Horas disponibles al año</span>
+                              <InfoTip titulo="Horas disponibles al año" flotante>Personas × jornada semanal × semanas efectivas × % de jornada, según lo ingresado en Dotación.</InfoTip>
+                            </span>
+                          </th>
+                          <th>
+                            <span class="th-con-info">
+                              <span>Suficiencia</span>
+                              <InfoTip titulo="Suficiencia" flotante>Horas disponibles ÷ horas requeridas. En verde (100 % o más), el perfil alcanza. En naranjo (menos de 100 %), el perfil limita la demanda que se puede cubrir.</InfoTip>
+                            </span>
+                          </th>
+                          <th>
+                            <span class="th-con-info">
+                              <span>Personas</span>
+                              <InfoTip titulo="Personas" flotante izquierda>Personas de este perfil ingresadas en Dotación para este recinto.</InfoTip>
+                            </span>
+                          </th>
+                          <th>
+                            <span class="th-con-info">
+                              <span>Mínimo necesario</span>
+                              <InfoTip titulo="Mínimo necesario" flotante izquierda>Personas necesarias para cubrir toda la demanda: horas requeridas ÷ horas que aporta una persona al año, redondeado hacia arriba.</InfoTip>
+                            </span>
+                          </th>
+                          <th>
+                            <span class="th-con-info">
+                              <span>Faltan</span>
+                              <InfoTip titulo="Faltan" flotante izquierda>Mínimo necesario menos las personas actuales. Si es 0, el personal de este perfil alcanza.</InfoTip>
+                            </span>
+                          </th>
                         </tr>
                       </thead>
                       <tbody>
@@ -173,7 +211,10 @@
                           <td>{{ p.perfil }}</td>
                           <td>{{ formatoNumero(Math.round(p.q)) }}</td>
                           <td>{{ formatoNumero(Math.round(p.a)) }}</td>
-                          <td>{{ p.rho === null ? '—' : (p.rho >= 1 ? 'Alcanza' : formatoPorcentaje(p.rho)) }}</td>
+                          <td>
+                            <span v-if="p.rho === null">—</span>
+                            <span v-else class="chip-suf" :class="p.rho >= 1 ? 'suf-ok' : 'suf-baja'">{{ formatoSuficiencia(p.rho) }}</span>
+                          </td>
                           <td>{{ formatoNumero(p.n) }}</td>
                           <td>{{ p.n_min === null ? '—' : formatoNumero(p.n_min) }}</td>
                           <td>{{ p.brecha === null ? '—' : formatoNumero(p.brecha) }}</td>
@@ -182,8 +223,8 @@
                     </table>
                   </div>
                   <p v-if="r.por_perfil.length" class="res-leyenda">
-                    Suficiencia = horas disponibles ÷ horas requeridas («Alcanza» si es 100 % o más).
-                    Mínimo necesario = horas requeridas ÷ horas que aporta una persona al año, redondeado hacia arriba.
+                    Suficiencia en <span class="suf-ok-texto">verde</span>: el perfil alcanza (100 % o más).
+                    En <span class="suf-baja-texto">naranjo</span>: el perfil limita la demanda que se puede cubrir.
                   </p>
                 </div>
               </div>
@@ -287,6 +328,11 @@ const cerrados = ref({})         // bloques del detalle contraídos (por defecto
 function formatoNumero(n) { return n === null || n === undefined ? '—' : Number(n).toLocaleString('es-CL') }
 function formatoPorcentaje(x) {
   return `${(x * 100).toLocaleString('es-CL', { maximumFractionDigits: 0 })} %`
+}
+// Suficiencia siempre en %. Bajo 100 % se redondea hacia abajo, para que un 99,6 % no se vea como "100 %"
+function formatoSuficiencia(rho) {
+  const pct = rho < 1 ? Math.floor(rho * 100) : Math.round(rho * 100)
+  return `${pct.toLocaleString('es-CL')} %`
 }
 function textoAlpha(r) {
   if (!r.con_datos_planilla_a || r.alpha >= 1) return 'Sin restricción'
@@ -499,4 +545,23 @@ onMounted(() => {
 .tabla-res .fila-limita td { background: #fff7e6; font-weight: 700; }
 .tabla-res .fila-cambia td:last-child { color: #b86e00; font-weight: 700; }
 .check-todos { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 600; color: rgba(0,60,88,0.8); cursor: pointer; }
+
+/* Pista "pasa el mouse por la i" */
+.guia-pista { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 0.85rem; color: rgba(0,60,88,0.75); background: #fff; border: 1px dashed #b8d0ef; border-radius: 999px; padding: 4px 12px; }
+.i-muestra {
+  width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(0,60,88,0.14); color: $color-primario; font-size: 0.72rem; font-weight: 700; font-family: Georgia, serif; font-style: italic;
+}
+
+/* Encabezados con "i" */
+.th-con-info { display: flex; align-items: center; justify-content: center; gap: 6px; line-height: 1.3; }
+.th-con-info .infotip { margin-left: 0; flex: 0 0 auto; }
+.tabla-res th:first-child .th-con-info { justify-content: flex-start; }
+
+/* Suficiencia */
+.chip-suf { display: inline-block; min-width: 64px; border-radius: 999px; padding: 3px 10px; font-weight: 700; }
+.suf-ok { background: #e6f4ea; color: #1e6b34; }
+.suf-baja { background: #fff1db; color: #8a5300; }
+.suf-ok-texto { color: #1e6b34; font-weight: 700; }
+.suf-baja-texto { color: #8a5300; font-weight: 700; }
 </style>
