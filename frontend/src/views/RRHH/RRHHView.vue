@@ -193,12 +193,56 @@
                   <table class="tabla-rrhh">
                     <thead>
                       <tr>
-                        <th>Perfil</th>
-                        <th>Cantidad de personas</th>
-                        <th>Jornada semanal (hrs)</th>
-                        <th>Semanas efectivas al año</th>
-                        <th>% de jornada asignada al equipo</th>
-                        <th>Horas disponibles al año</th>
+                        <th>
+                          <span class="th-con-info">
+                            <span>Perfil</span>
+                            <InfoTip titulo="Perfil" flotante>
+                              Tipo de profesional o técnico que trabaja con el equipamiento del recinto (por ejemplo, cirujano/a, anestesiólogo/a o arsenalera/o).
+                            </InfoTip>
+                          </span>
+                        </th>
+                        <th>
+                          <span class="th-con-info">
+                            <span>Cantidad de personas</span>
+                            <InfoTip titulo="Cantidad de personas" flotante>
+                              Número de personas de este perfil disponibles en el recinto.
+                            </InfoTip>
+                          </span>
+                        </th>
+                        <th>
+                          <span class="th-con-info">
+                            <span>Jornada semanal (hrs)</span>
+                            <InfoTip titulo="Jornada semanal" flotante>
+                              Horas contratadas por persona a la semana: 44, 33, 22 u 11 horas.
+                            </InfoTip>
+                          </span>
+                        </th>
+                        <th>
+                          <span class="th-con-info">
+                            <span>Semanas efectivas al año</span>
+                            <InfoTip titulo="Semanas efectivas al año" flotante>
+                              Semanas que cada persona trabaja efectivamente en el año, descontando vacaciones, feriados y permisos. Valor de referencia: 48 (entre 1 y 52).
+                            </InfoTip>
+                          </span>
+                        </th>
+                        <th>
+                          <span class="th-con-info">
+                            <span>% de jornada asignada al equipo</span>
+                            <InfoTip titulo="% de jornada asignada al equipo (δᵣ)" flotante>
+                              Fracción de la jornada dedicada a este equipo o servicio. 100 % indica personal dedicado exclusivamente al equipo;
+                              menos de 100 %, que comparte su jornada con otras funciones (otros servicios, docencia, gestión o turnos en otra unidad).
+                              Entre 1 y 100 %.
+                            </InfoTip>
+                          </span>
+                        </th>
+                        <th>
+                          <span class="th-con-info">
+                            <span>Horas disponibles al año</span>
+                            <InfoTip titulo="Horas disponibles al año" flotante izquierda>
+                              Personas × jornada semanal × semanas efectivas × % de jornada. Se compara con las horas que piden las prestaciones para saber si el personal alcanza.
+                            </InfoTip>
+                          </span>
+                        </th>
                         <th></th>
                       </tr>
                       <tr v-if="dotacion[recinto.id].length > 0" class="fila-aplicar">
@@ -281,6 +325,7 @@ import { useRouter, useRoute } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import AppLayout from '@/layouts/AppLayout.vue'
 import BotonGuardar from '@/components/ui/BotonGuardar.vue'
+import InfoTip from '@/components/ui/InfoTip.vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -758,21 +803,24 @@ onMounted(async () => {
 
 /* Tabla a ancho completo de la tarjeta */
 .tabla-scroll { overflow-x: auto; border-top: 1px solid #d1d5db; }
-.tabla-rrhh { width: 100%; min-width: 1250px; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
-.tabla-rrhh th { background: #ddeaf4; color: $color-primario; font-size: 0.85rem; font-weight: 700; padding: 12px 16px; text-align: left; }
+.tabla-rrhh { width: 100%; min-width: 1000px; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+/* Título y "i" juntos: el texto puede ocupar dos líneas y la "i" queda a su derecha, centrada */
+.th-con-info { display: flex; align-items: center; justify-content: center; gap: 6px; text-align: center; line-height: 1.3; }
+.th-con-info .infotip { margin-left: 0; flex: 0 0 auto; }
+.tabla-rrhh th { background: #ddeaf4; color: $color-primario; font-size: 0.85rem; font-weight: 700; padding: 12px 10px; text-align: left; }
 .tabla-rrhh td { padding: 12px 16px; border-bottom: 1px solid $color-borde; font-size: 0.9rem; vertical-align: middle; }
 .tabla-rrhh tbody tr:nth-child(odd) td { background: #f8fbfd; }
 .tabla-rrhh tbody tr:nth-child(even) td { background: #f0f6fb; }
 .tabla-rrhh tbody tr:last-child td { border-bottom: none; }
 
 /* Anchos de columna: perfil, personas, jornada, semanas, % jornada, horas al año, quitar */
-.tabla-rrhh th:nth-child(1) { width: 22%; text-align: center; }
-.tabla-rrhh th:nth-child(2) { width: 12%; text-align: center; }
-.tabla-rrhh th:nth-child(3) { width: 13%; text-align: center; }
-.tabla-rrhh th:nth-child(4) { width: 14%; text-align: center; }
-.tabla-rrhh th:nth-child(5) { width: 15%; text-align: center; }
-.tabla-rrhh th:nth-child(6) { width: 17%; text-align: center; }
-.tabla-rrhh th:nth-child(7) { width: 7%; }
+.tabla-rrhh th:nth-child(1) { width: 14%; text-align: center; }
+.tabla-rrhh th:nth-child(2) { width: 15%; text-align: center; }
+.tabla-rrhh th:nth-child(3) { width: 15%; text-align: center; }
+.tabla-rrhh th:nth-child(4) { width: 16%; text-align: center; }
+.tabla-rrhh th:nth-child(5) { width: 18%; text-align: center; }
+.tabla-rrhh th:nth-child(6) { width: 16%; text-align: center; }
+.tabla-rrhh th:nth-child(7) { width: 6%; }
 
 .btn-mini { background: rgba(0,60,88,0.08); color: $color-primario; border: 1px solid rgba(0,60,88,0.2); border-radius: 8px; padding: 6px 12px; font-weight: 600; font-size: 0.85rem; cursor: pointer; &:hover { background: rgba(0,60,88,0.16); } }
 .btn-mini.btn-quitar { background: transparent; border-color: transparent; color: #9ca3af; &:hover { color: #c62828; background: rgba(198,40,40,0.08); } }

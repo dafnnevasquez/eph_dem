@@ -1,17 +1,28 @@
 <template>
   <span ref="raiz" class="infotip">
     <button
+      ref="btn"
       type="button"
       class="infotip-btn"
       :class="{ 'infotip-btn--claro': claro }"
       :aria-expanded="abierto"
       :aria-label="titulo ? `Qué significa: ${titulo}` : 'Más información'"
-      @click.stop="abierto = !abierto"
+      @click.stop="alternar"
     >i</button>
-    <span v-if="abierto" class="infotip-pop" :class="{ 'infotip-pop--izq': izquierda }" role="tooltip">
-      <strong v-if="titulo" class="infotip-titulo">{{ titulo }}</strong>
-      <span class="infotip-texto"><slot /></span>
-    </span>
+    <!-- Con "flotante" la ventanita se dibuja sobre toda la página, para que no la corte una tabla con scroll -->
+    <Teleport to="body" :disabled="!flotante">
+      <span
+        v-if="abierto"
+        ref="pop"
+        class="infotip-pop"
+        :class="{ 'infotip-pop--izq': izquierda, 'infotip-pop--flotante': flotante }"
+        :style="flotante ? estiloFlotante : null"
+        role="tooltip"
+      >
+        <strong v-if="titulo" class="infotip-titulo">{{ titulo }}</strong>
+        <span class="infotip-texto"><slot /></span>
+      </span>
+    </Teleport>
   </span>
 </template>
 
@@ -20,30 +31,62 @@
 // Uso: <InfoTip titulo="Permanente">El perfil está durante toda la prestación.</InfoTip>
 //   claro     -> ícono blanco, para fondos oscuros (pastillas azules)
 //   izquierda -> la ventanita se abre hacia la izquierda (cerca del borde derecho)
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+//   flotante  -> la ventanita se dibuja sobre toda la página (dentro de tablas con scroll)
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 
-defineProps({
+const props = defineProps({
   titulo: { type: String, default: '' },
   claro: { type: Boolean, default: false },
   izquierda: { type: Boolean, default: false },
+  flotante: { type: Boolean, default: false },
 })
 
+const ANCHO = 290
 const abierto = ref(false)
 const raiz = ref(null)
+const btn = ref(null)
+const pop = ref(null)
+const posicion = ref({ top: 0, left: 0 })
+
+const estiloFlotante = computed(() => ({ top: `${posicion.value.top}px`, left: `${posicion.value.left}px` }))
+
+// Ubica la ventanita debajo del ícono, sin salirse de la pantalla
+function ubicar() {
+  const r = btn.value.getBoundingClientRect()
+  let left = props.izquierda ? r.right + 10 - ANCHO : r.left - 10
+  left = Math.max(8, Math.min(left, window.innerWidth - ANCHO - 8))
+  posicion.value = { top: r.bottom + 8, left }
+}
+
+function alternar() {
+  abierto.value = !abierto.value
+  if (abierto.value && props.flotante) ubicar()
+}
 
 function cerrarSiAfuera(e) {
-  if (abierto.value && raiz.value && !raiz.value.contains(e.target)) abierto.value = false
+  if (!abierto.value) return
+  if (raiz.value?.contains(e.target) || pop.value?.contains(e.target)) return
+  abierto.value = false
 }
 function cerrarConEscape(e) {
   if (e.key === 'Escape') abierto.value = false
 }
+// La ventanita flotante no sigue al ícono, así que se cierra al hacer scroll o cambiar el tamaño
+function cerrarAlMover() {
+  if (props.flotante) abierto.value = false
+}
+
 onMounted(() => {
   document.addEventListener('pointerdown', cerrarSiAfuera)
   document.addEventListener('keydown', cerrarConEscape)
+  window.addEventListener('scroll', cerrarAlMover, true)
+  window.addEventListener('resize', cerrarAlMover)
 })
 onBeforeUnmount(() => {
   document.removeEventListener('pointerdown', cerrarSiAfuera)
   document.removeEventListener('keydown', cerrarConEscape)
+  window.removeEventListener('scroll', cerrarAlMover, true)
+  window.removeEventListener('resize', cerrarAlMover)
 })
 </script>
 
@@ -63,13 +106,14 @@ onBeforeUnmount(() => {
 
 .infotip-pop {
   position: absolute; top: calc(100% + 8px); left: -10px; z-index: 60;
-  width: 290px; padding: 10px 12px;
+  width: 290px; padding: 10px 12px; box-sizing: border-box;
   background: #fff; border: 1.5px solid $color-primario; border-radius: 10px;
   box-shadow: 0 10px 24px rgba(0,30,45,0.18);
   display: flex; flex-direction: column; gap: 4px;
   text-align: left; white-space: normal; text-transform: none; letter-spacing: normal;
 }
 .infotip-pop--izq { left: auto; right: -10px; }
+.infotip-pop--flotante { position: fixed; right: auto; z-index: 2000; }
 .infotip-titulo { font-size: 0.88rem; font-weight: 700; color: $color-primario; }
 .infotip-texto { font-size: 0.84rem; font-weight: 500; line-height: 1.5; color: $color-texto-principal; }
 </style>
