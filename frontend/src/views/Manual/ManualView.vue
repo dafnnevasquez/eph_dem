@@ -244,12 +244,12 @@
                     </div>
                     <div class="mockup-params-table">
                       <div class="mockup-params-head mockup-params-head-real">
-                        <span>Prestación</span>
-                        <span>Demanda</span>
-                        <span>Días al año disponibles</span>
-                        <span>Tiempo procedimiento (min)</span>
-                        <span>Disponibilidad (%)</span>
-                        <span>Jornada laboral (hrs)</span>
+                        <span class="mockup-th">Prestación</span>
+                        <span class="mockup-th"><span class="mockup-nw">Demanda <span class="mockup-i">i</span></span></span>
+                        <span class="mockup-th">Días al año <span class="mockup-nw">disponibles <span class="mockup-i">i</span></span></span>
+                        <span class="mockup-th">Tiempo de procedimiento <span class="mockup-nw">(min) <span class="mockup-i">i</span></span></span>
+                        <span class="mockup-th">Disponibilidad <span class="mockup-nw">(%) <span class="mockup-i">i</span></span></span>
+                        <span class="mockup-th">Jornada laboral <span class="mockup-nw">(hrs) <span class="mockup-i">i</span></span></span>
                       </div>
                       <div class="mockup-params-row mockup-params-row-real mockup-params-row-mid mockup-fila-aplicar">
                         <span class="mockup-aplicar-etiqueta">Mismo valor para todos</span>
@@ -268,7 +268,7 @@
                         <span><div class="mockup-input-sm">8</div></span>
                       </div>
                       <div class="mockup-params-row mockup-params-row-real">
-                        <span class="mockup-row-name">Día Cama UCI</span>
+                        <span class="mockup-row-name">Día Cama de Hospitalización Integral Adulto en Unidad de Cuidado Intensivo (U.C.I.)</span>
                         <span><div class="mockup-input-sm">2.900</div></span>
                         <span><div class="mockup-input-sm">365</div></span>
                         <span><div class="mockup-input-sm mockup-input-bloqueado"><i class="fa-solid fa-lock"></i> 1440</div></span>
@@ -285,14 +285,14 @@
                     <div class="tips-col">
                       <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Demanda:</strong> cantidad de atenciones proyectadas para esta prestación al año.</div>
                       <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Días al año disponibles:</strong> n° de días disponibles al año para operar.</div>
-                      <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Tiempo procedimiento (min):</strong> minutos sugeridos por procedimiento, puedes cambiarlo. El cambio se guarda solo en tu proyecto.</div>
+                      <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Tiempo de procedimiento (min):</strong> minutos sugeridos por procedimiento, puedes cambiarlo. El cambio se guarda solo en tu proyecto.</div>
                       <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Disponibilidad (%):</strong> porcentaje de disponibilidad real del equipo para esta prestación.</div>
                       <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Jornada laboral (hrs):</strong> horas efectivas de operación al día.</div>
                     </div>
                     <!-- Derecha: avisos y atajos -->
                     <div class="tips-col">
                       <div class="tip"><i class="fa-solid fa-lock tip-icon"></i> En <strong>Día Cama UCI</strong> y <strong>Día Cama UTI</strong> el tiempo queda fijo en <strong>1440 min</strong> (24 horas), porque una cama se ocupa el día completo.</div>
-                      <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> ¿Un dato es igual para todas las prestaciones? Escríbelo 1 sola vez en la fila de arriba y haz clic en <strong>Aplicar</strong>.</div>
+                      <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> ¿Un dato es igual para todas las prestaciones? Escríbelo 1 sola vez en la fila <strong>Mismo valor para todos</strong> y presiona <strong>Enter</strong> o haz clic en <strong>Aplicar</strong>.</div>
                       <div class="tip"><i class="fa-solid fa-triangle-exclamation tip-icon tip-warn"></i> No dejes casillas vacías ni en 0. Si falta algo, el sistema te avisa.</div>
                     </div>
                   </div>
@@ -414,12 +414,12 @@
                       </div>
                       <div class="mockup-params-table">
                         <div class="mockup-params-head mockup-grid-rrhh">
-                          <span>Perfil</span>
-                          <span>Cantidad de personas</span>
-                          <span>Jornada semanal (hrs)</span>
-                          <span>Semanas efectivas al año</span>
-                          <span>% de jornada asignada al equipo</span>
-                          <span>Horas disponibles al año</span>
+                          <span class="mockup-th"><span class="mockup-nw">Perfil <span class="mockup-i">i</span></span></span>
+                          <span class="mockup-th">Cantidad de <span class="mockup-nw">personas <span class="mockup-i">i</span></span></span>
+                          <span class="mockup-th">Jornada semanal <span class="mockup-nw">(hrs) <span class="mockup-i">i</span></span></span>
+                          <span class="mockup-th">Semanas efectivas al <span class="mockup-nw">año <span class="mockup-i">i</span></span></span>
+                          <span class="mockup-th">% de jornada asignada al <span class="mockup-nw">equipo <span class="mockup-i">i</span></span></span>
+                          <span class="mockup-th">Horas disponibles al <span class="mockup-nw">año <span class="mockup-i">i</span></span></span>
                         </div>
                         <div class="mockup-params-row mockup-grid-rrhh mockup-params-row-mid mockup-fila-aplicar">
                           <span class="mockup-aplicar-etiqueta">Mismo valor para todos</span>
@@ -472,7 +472,7 @@
                     <div class="tips-col">
                       <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> Aprieta los perfiles que trabajan en el recinto para agregar su fila; si lo vuelves a apretar, se quita. ¿Falta un perfil? Usa <strong>+ Perfil nuevo</strong>.</div>
                       <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> Los recintos aparecen abiertos. Haz clic en el nombre de uno para cerrarlo.</div>
-                      <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> ¿Un dato es igual para todos los perfiles? Escríbelo 1 sola vez en la fila <strong>Mismo valor para todos</strong> y haz clic en <strong>Aplicar</strong>.</div>
+                      <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> ¿Un dato es igual para todos los perfiles? Escríbelo 1 sola vez en la fila <strong>Mismo valor para todos</strong> y presiona <strong>Enter</strong> o haz clic en <strong>Aplicar</strong>.</div>
                       <div class="tip"><i class="fa-solid fa-triangle-exclamation tip-icon tip-warn"></i> Si no aparece ningún recinto, vuelve al paso 2 y revisa que elegiste prestaciones.</div>
                     </div>
                   </div>
@@ -545,7 +545,7 @@
                         <div class="mockup-tp-fila">
                           <span class="mockup-tp-nombre">Enfermera/o</span>
                           <div class="mockup-segmento"><span>Permanente</span><span class="activo">Puntual</span></div>
-                          <span class="mockup-ef">e <span class="mockup-input-sm">20</span> min &nbsp; f <span class="mockup-input-sm">3</span> veces/día</span><span class="mockup-calculado mockup-phi">φ = 0,38</span>
+                          <span class="mockup-ef"><b>e</b> <span class="mockup-input-sm">20</span> min por vez &nbsp; <b>f</b> <span class="mockup-input-sm">3</span> veces al día</span><span class="mockup-calculado mockup-phi">φ = 0,38</span>
                           <i class="fa-solid fa-circle-info mockup-tp-info"></i>
                           <i class="fa-solid fa-trash mockup-tp-quitar"></i>
                         </div>
@@ -579,10 +579,10 @@
                       <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>φ</strong> es la parte de ese tiempo en que la persona está ocupada. Va de 0 a 1; si da más de 1 se marca en rojo y debes revisar e y f.</div>
                     </div>
                     <div class="tips-col">
-                      <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Aplicar a todas las prestaciones de este recinto:</strong> elige el perfil y su participación y aprieta <strong>Aplicar</strong>. Con <strong>Quitar de todas</strong> lo sacas de todas las prestaciones.</div>
+                      <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Aplicar a todas las prestaciones de este recinto:</strong> elige el perfil y su participación (si es <strong>Puntual</strong>, completa e y f) y haz clic en <strong>Aplicar</strong> o presiona <strong>Enter</strong>. Con <strong>Quitar de todas</strong> lo sacas de todas las prestaciones.</div>
                       <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>+ Otro perfil</strong> agrega un perfil que no ingresaste en el paso 5. Aparece con borde naranjo, porque ese recinto no tiene personal de ese perfil.</div>
                       <div class="tip"><i class="fa-solid fa-trash tip-icon"></i> El basurero quita el perfil de esa prestación.</div>
-                      <div class="tip"><i class="fa-solid fa-circle-question tip-icon"></i> ¿Dudas con algún dato? Haz clic en el ícono <i class="fa-solid fa-circle-info"></i> para ver una explicación.</div>
+                      <div class="tip"><i class="fa-solid fa-circle-question tip-icon"></i> ¿Dudas con algún dato? Pasa el mouse por el ícono <i class="fa-solid fa-circle-info"></i> para ver una explicación. Si haces clic, queda fija.</div>
                     </div>
                   </div>
                 </article>
@@ -650,6 +650,7 @@
                       <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Personal que falta:</strong> cuántas personas habría que sumar, por perfil, para cubrir toda la demanda.</div>
                       <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> <strong>Prestaciones no cubiertas:</strong> atenciones al año que no se alcanzan a hacer con el personal actual.</div>
                       <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> En <strong>Ver detalle por recinto y equipo</strong> aparece <strong>α</strong>, la parte de la demanda que se alcanza a cubrir, y el perfil que limita. <em>Sin restricción</em> quiere decir que el personal alcanza.</div>
+                      <div class="tip"><i class="fa-solid fa-circle-info tip-icon"></i> En la tabla de cada recinto, la columna <strong>Suficiencia</strong> dice <span class="suf-ok">Alcanza</span> si el perfil cubre toda su demanda, o <span class="suf-baja">Insuficiente</span> si es el que limita.</div>
                     </div>
                     <!-- Derecha: tabla de equipamiento -->
                     <div class="tips-col">
@@ -745,6 +746,10 @@
                     <i class="fa-solid fa-right-from-bracket mockup-btn-logout"></i>
                   </div>
                   <p>Tu cuenta. El ícono <i class="fa-solid fa-right-from-bracket"></i> cierra la sesión.</p>
+                </div>
+                <div class="navbar-guide-item navbar-guide-item--apilado">
+                  <span class="mockup-pista">¿Dudas con algún dato? Pasa el mouse por la <span class="mockup-i">i</span></span>
+                  <p>Pasa el mouse por la <strong>i</strong> para ver qué significa cada dato. Si haces clic, la explicación queda fija.</p>
                 </div>
               </div>
             </section>
@@ -1050,9 +1055,16 @@ function cerrarSesion() {
 .mockup-params-head { display: grid; background: #e9f1f6; padding: 7px 12px; border-radius: 8px 8px 0 0; font-size: 0.74rem; font-weight: 700; color: $color-primario; gap: 8px; align-items: end; }
 .mockup-params-row { display: grid; background: $color-claro; padding: 7px 12px; border: 1px solid $color-borde; border-top: none; border-radius: 0 0 8px 8px; gap: 8px; align-items: center; font-size: 0.84rem; }
 .mockup-params-row-mid { border-radius: 0; }
-.mockup-params-head-real, .mockup-params-row-real { grid-template-columns: 1.5fr 1fr 1.1fr 1.25fr 1fr 1fr; }
-.mockup-params-head-real span { white-space: nowrap; }
-.mockup-grid-rrhh { grid-template-columns: 1.4fr 0.8fr 1fr 1fr 1fr 1fr; }
+.mockup-params-head-real, .mockup-params-row-real { grid-template-columns: 1.25fr 1fr 1.1fr 1.5fr 1fr 1fr; }
+.mockup-th { display: block; text-align: left; line-height: 1.3; .mockup-i { vertical-align: middle; margin-left: 2px; } }
+.mockup-nw { white-space: nowrap; }
+/* Dotación (paso 5): títulos, perfiles y "Mismo valor para todos" centrados, como en la página real */
+.mockup-params-head.mockup-grid-rrhh .mockup-th,
+.mockup-grid-rrhh .mockup-row-name,
+.mockup-grid-rrhh .mockup-aplicar-etiqueta { text-align: center; }
+.mockup-grid-rrhh .mockup-row-name { font-weight: 700; color: $color-primario; }
+.mockup-params-head:has(.mockup-th) { align-items: center; }
+.mockup-grid-rrhh { grid-template-columns: 1.1fr 1fr 1fr 1fr 1.1fr 1fr; }
 .mockup-row-name { font-weight: 600; color: $color-texto-principal; }
 .mockup-params-row.mockup-fila-aplicar { background: #eef5fa; }
 .mockup-aplicar-etiqueta { font-size: 0.76rem; font-weight: 600; color: rgba(0,60,88,0.75); }
@@ -1189,4 +1201,11 @@ function cerrarSesion() {
   .slide { padding: 20px 26px; }
   .carrusel-flecha { width: 44px; height: 44px; font-size: 1rem; &.izquierda { left: -12px; } &.derecha { right: -12px; } }
 }
+/* Pista de la "i" y chips de suficiencia */
+.navbar-guide-item--apilado { grid-template-columns: 1fr; gap: 6px; padding-top: 10px; border-top: 1px dashed $color-borde; }
+.mockup-pista { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; color: rgba(0,60,88,0.75); background: #fff; border: 1px dashed #b8d0ef; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+.mockup-i { width: 16px; height: 16px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: rgba(0,60,88,0.14); color: $color-primario; font-size: 0.68rem; font-weight: 700; font-family: Georgia, serif; font-style: italic; }
+.suf-ok, .suf-baja { display: inline-block; border-radius: 999px; padding: 0 8px; font-weight: 700; font-size: 0.8rem; }
+.suf-ok { background: #e6f4ea; color: #1e6b34; }
+.suf-baja { background: #fff1db; color: #8a5300; }
 </style>

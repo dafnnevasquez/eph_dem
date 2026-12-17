@@ -80,10 +80,13 @@
           <div class="instruccion-indicator">
             <span class="instruccion-icon-circle"><i class="fa-solid fa-circle-info"></i></span>
             <span class="instruccion-texto">
-              Completa las variables para cada prestación seleccionada. En el símbolo <span class="info-icon info-icon--demo" aria-hidden="true">i</span>
-              podrá ver las características de cada parámetro. Para Atención Cerrada Pabellón, usa la calculadora para obtener los pabellones y sus equipos.
+              Completa las variables de cada prestación. Para repetir un valor en todas las filas, escríbelo en "Mismo valor para todos" y haz clic en <b>Aplicar</b> o presiona <b>Enter</b>.
+              En UCI y UTI, usa la calculadora para obtener los días cama.
             </span>
           </div>
+          <span class="guia-pista">
+            ¿Dudas con algún dato? Pasa el mouse por la <span class="info-icon info-icon--demo" aria-hidden="true">i</span>
+          </span>
         </header>
 
         <section v-if="cargandoFilas" class="panel-vacio panel-cargando">
@@ -111,31 +114,31 @@
                   <th class="aplicar-etiqueta">Mismo valor para todos</th>
                   <th>
                     <div class="aplicar-celda">
-                      <input v-model.number="masivo.demanda" type="number" min="0" step="1" placeholder="0" />
+                      <input v-model.number="masivo.demanda" type="number" min="0" step="1" placeholder="0" @keydown.enter.prevent="aplicarATodos('demanda')" />
                       <button type="button" class="btn-aplicar" @click="aplicarATodos('demanda')">Aplicar</button>
                     </div>
                   </th>
                   <th>
                     <div class="aplicar-celda">
-                      <input v-model.number="masivo.diasAnuales" type="number" min="1" max="366" step="1" />
+                      <input v-model.number="masivo.diasAnuales" type="number" min="1" max="366" step="1" @keydown.enter.prevent="aplicarATodos('diasAnuales')" />
                       <button type="button" class="btn-aplicar" @click="aplicarATodos('diasAnuales')">Aplicar</button>
                     </div>
                   </th>
                   <th>
                     <div class="aplicar-celda">
-                      <input v-model.number="masivo.tiempoProcedimiento" type="number" min="0" step="1" placeholder="60" />
+                      <input v-model.number="masivo.tiempoProcedimiento" type="number" min="0" step="1" placeholder="60" @keydown.enter.prevent="aplicarATodos('tiempoProcedimiento')" />
                       <button type="button" class="btn-aplicar" @click="aplicarATodos('tiempoProcedimiento')">Aplicar</button>
                     </div>
                   </th>
                   <th>
                     <div class="aplicar-celda">
-                      <input v-model.number="masivo.disponibilidad" type="number" min="0" max="100" step="1" />
-                      <button type="button" class="btn-aplicar" @click="aplicarATodos('disponibilidad')">Aplicar </button>
+                      <input v-model.number="masivo.disponibilidad" type="number" min="0" max="100" step="1" @keydown.enter.prevent="aplicarATodos('disponibilidad')" />
+                      <button type="button" class="btn-aplicar" @click="aplicarATodos('disponibilidad')">Aplicar</button>
                     </div>
                   </th>
                   <th>
                     <div class="aplicar-celda">
-                      <input v-model.number="masivo.jornadaLaboral" type="number" min="0" max="24" step="0.5" />
+                      <input v-model.number="masivo.jornadaLaboral" type="number" min="0" max="24" step="0.5" @keydown.enter.prevent="aplicarATodos('jornadaLaboral')" />
                       <button type="button" class="btn-aplicar" @click="aplicarATodos('jornadaLaboral')">Aplicar</button>
                     </div>
                   </th>
@@ -425,6 +428,9 @@ onBeforeUnmount(() => { document.removeEventListener('pointerdown', cerrarCalcul
 .instruccion-texto { font-size: 1.05rem; color: $color-primario; line-height: 1.8; strong { font-weight: 700; } }
 .info-icon { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; margin-left: 6px; border-radius: 50%; background: rgba(0,60,88,0.14); color: $color-primario; font-size: 0.72rem; font-weight: 700; cursor: help; }
 .info-icon--demo { pointer-events: none; cursor: default; vertical-align: middle; }
+/* Pista "pasa el mouse por la i", igual que en las otras pantallas */
+.guia-pista { display: inline-flex; align-items: center; align-self: flex-start; gap: 6px; margin-top: 10px; font-size: 0.85rem; color: rgba(0,60,88,0.75); background: #fff; border: 1px dashed #b8d0ef; border-radius: 999px; padding: 4px 12px; }
+.guia-pista .info-icon { margin-left: 0; }
 
 .calculadora-wrapper { position: relative; display: flex; flex-direction: column; align-items: flex-end; flex: 0 0 auto; }
 .calculadora-toggle { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border: 1.5px solid $color-primario; border-radius: 999px; background: rgba(0,60,88,0.06); color: $color-primario; font-weight: 700; font-size: 0.93rem; cursor: pointer; white-space: nowrap; &:hover { background: rgba(0,60,88,0.12); } }

@@ -261,7 +261,7 @@
               <div class="paso-num">Fase 3</div>
               <div class="paso-icono"><i class="fa-solid fa-boxes-stacked"></i></div>
               <div class="paso-info">
-                <div class="paso-nombre">Equipos por Oportunidad</div>
+                <div class="paso-nombre">Equipos por oportunidad</div>
                 <div class="paso-desc">Agrega equipos adicionales no contemplados en el cálculo estándar.</div>
               </div>
               <i class="fa-solid fa-arrow-right paso-flecha"></i>
@@ -452,7 +452,7 @@ function exportarPdf() {
 }
 
 function equiposNoImplementado() {
-  alert('Equipos por Oportunidad no está implementado en esta versión.')
+  alert('Equipos por oportunidad no está implementado en esta versión.')
 }
 </script>
 

@@ -30,15 +30,36 @@
             <span class="badge-label">Proyecto en edición</span>
             <span class="badge-name">{{ nombreProyectoActivo }}</span>
           </div>
-          <div class="instruccion-indicator">
-            <span class="instruccion-icon-circle"><i class="fa-solid fa-circle-info"></i></span>
-            <span class="instruccion-texto">
-              En cada prestación aprieta los perfiles que participan y elige si su participación es
-              <b>Permanente</b><InfoTip titulo="Permanente">El perfil está presente durante toda la prestación. Ejemplo: el cirujano durante una cirugía y su dedicación (φ) es 1.</InfoTip>
-              o <b>Puntual</b><InfoTip titulo="Puntual">El perfil interviene solo algunas veces. Ejemplo: el kinesiólogo que atiende 3 veces al día, 20 minutos cada vez (e = 20, f = 3).</InfoTip>.
-              En los perfiles puntuales completa <b>e</b>, los minutos que dura cada intervención, y <b>f</b>, cuántas veces al día interviene.
-              También puedes replicar el valor de un perfil en todas las prestaciones del recinto.
-            </span>
+          <div class="guia-tp">
+            <div class="guia-cabecera">
+              <p class="guia-intro">
+                <i class="fa-solid fa-circle-info"></i>
+                En cada prestación, aprieta los perfiles que participan y elige <b>cómo</b> participa cada uno:
+              </p>
+              <span class="guia-pista">
+                ¿Dudas con algún dato? Pasa el mouse por la <span class="i-muestra">i</span>
+              </span>
+            </div>
+            <div class="guia-tarjetas">
+              <div class="guia-tarjeta">
+                <span class="guia-etiqueta">Permanente</span>
+                <p>El perfil está presente durante <b>toda</b> la prestación. No hay que completar nada más.</p>
+                <p class="guia-ejemplo"><b>Ejemplo:</b> el cirujano durante toda la cirugía (dedicación φ = 1).</p>
+              </div>
+              <div class="guia-tarjeta">
+                <span class="guia-etiqueta">Puntual</span>
+                <p>El perfil interviene solo <b>algunas veces</b>. Completa dos datos:</p>
+                <ul class="guia-lista">
+                  <li><b>e</b> = minutos que dura cada intervención</li>
+                  <li><b>f</b> = cuántas veces al día interviene</li>
+                </ul>
+                <p class="guia-ejemplo"><b>Ejemplo:</b> el kinesiólogo atiende 3 veces al día, 20 minutos cada vez → <b>e = 20</b>, <b>f = 3</b>.</p>
+              </div>
+              <div class="guia-tarjeta">
+                <span class="guia-etiqueta guia-etiqueta--suave"><i class="fa-solid fa-bolt"></i> Para ahorrar tiempo</span>
+                <p>Con <b>«Aplicar a todas»</b> marcas el mismo perfil en todas las prestaciones del recinto. Si es Puntual, escribe e y f y presiona <b>Enter</b>. Después puedes ajustar cada prestación por separado.</p>
+              </div>
+            </div>
           </div>
         </header>
 
@@ -78,9 +99,8 @@
                       @click="masivo[recinto.id].participacion = 'puntual'">Puntual</button>
                   </div>
                   <template v-if="masivo[recinto.id].participacion === 'puntual'">
-                    <label class="campo-corto">e <input v-model.number="masivo[recinto.id].e" type="number" min="0" step="1" class="input-tp input-num" /> min</label>
-                    <label class="campo-corto">f <input v-model.number="masivo[recinto.id].f" type="number" min="0" step="1" class="input-tp input-num" /> veces/día</label>
-                    <InfoTip titulo="e y f"><b>e:</b> minutos que dura cada intervención.<br><b>f:</b> cuántas veces al día interviene el perfil.</InfoTip>
+                    <label class="campo-corto"><b>e</b> min por vez <input v-model.number="masivo[recinto.id].e" type="number" min="0" step="1" class="input-tp input-num" @keydown.enter.prevent="aplicarATodas(recinto)" /></label>
+                    <label class="campo-corto"><b>f</b> veces al día <input v-model.number="masivo[recinto.id].f" type="number" min="0" step="1" class="input-tp input-num" @keydown.enter.prevent="aplicarATodas(recinto)" /></label>
                   </template>
                   <button type="button" class="btn-aplicar" @click="aplicarATodas(recinto)">Aplicar</button>
                   <button type="button" class="btn-quitar-todas" @click="quitarDeTodas(recinto)">Quitar de todas</button>
@@ -126,8 +146,8 @@
                       @click="fila.participacion = 'puntual'">Puntual</button>
                   </div>
                   <template v-if="fila.participacion === 'puntual'">
-                    <label class="campo-corto">e <input v-model.number="fila.e" type="number" min="0" step="1" class="input-tp input-num" /> min</label>
-                    <label class="campo-corto">f <input v-model.number="fila.f" type="number" min="0" step="1" class="input-tp input-num" /> veces/día</label>
+                    <label class="campo-corto"><b>e</b> min por vez <input v-model.number="fila.e" type="number" min="0" step="1" class="input-tp input-num" /></label>
+                    <label class="campo-corto"><b>f</b> veces al día <input v-model.number="fila.f" type="number" min="0" step="1" class="input-tp input-num" /></label>
                   </template>
                   <span class="phi" :class="{ 'phi-error': fila.participacion === 'puntual' && !phiValido(phiDe(p, fila)) }">
                     φ = {{ formatoPhi(phiDe(p, fila)) }}
@@ -468,6 +488,31 @@ onMounted(async () => {
 .instruccion-icon-circle { color: $color-primario; font-size: 1.4rem; flex: 0 0 auto; }
 .instruccion-texto { font-size: 1rem; color: $color-primario; line-height: 1.6; }
 
+/* Guía de participación: tres tarjetas visibles */
+.guia-tp { background: rgba(0,60,88,0.06); border: 1px solid rgba(0,60,88,0.14); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+.guia-intro { margin: 0; font-size: 1rem; color: $color-primario; line-height: 1.5; i { margin-right: 6px; font-size: 1.1rem; } }
+.guia-cabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.guia-pista { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; color: rgba(0,60,88,0.75); background: #fff; border: 1px dashed #b8d0ef; border-radius: 999px; padding: 4px 12px; }
+.i-muestra {
+  width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(0,60,88,0.14); color: $color-primario; font-size: 0.72rem; font-weight: 700; font-family: Georgia, serif; font-style: italic;
+}
+.guia-tarjetas { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 12px; }
+.guia-tarjeta {
+  background: #fff; border: 1px solid #d3e4f0; border-radius: 10px; padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; color: $color-primario; line-height: 1.5;
+  p { margin: 0; }
+}
+.guia-etiqueta {
+  align-self: flex-start; padding: 4px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 700;
+  border: 1.5px solid #7fc8e8; background: #fff; color: $color-primario;
+}
+.guia-etiqueta--llena { background: $color-primario; border-color: $color-primario; color: #fff; }
+.guia-etiqueta--suave { background: #eef5fa; border-color: #d3e4f0; i { margin-right: 4px; } }
+.guia-lista { margin: 0; padding-left: 18px; }
+.guia-ejemplo { font-size: 0.84rem; color: rgba(0,60,88,0.75); background: #f3f8fb; border-radius: 6px; padding: 6px 8px; }
+@media (max-width: 1000px) { .guia-tarjetas { grid-template-columns: 1fr; } }
+
 .aviso-estado { background: #fff; border: 1px solid $color-borde; border-radius: 12px; padding: 24px; text-align: center; color: $color-texto-secundario; }
 
 .tp-panel { display: flex; flex-direction: column; gap: 20px; }
@@ -487,9 +532,9 @@ onMounted(async () => {
 
 /* Prestación */
 .prestacion { margin: 0 20px 14px; padding: 12px 14px; border: 1px solid #e3ebf2; border-radius: 10px; background: #fbfdfe; }
-.prestacion-cabecera { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 8px; }
+.prestacion-cabecera { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 6px 24px; margin-bottom: 8px; }
 .prestacion-nombre { font-weight: 700; color: $color-primario; }
-.prestacion-datos { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; color: rgba(0,60,88,0.7); }
+.prestacion-datos { display: flex; justify-content: flex-end; align-items: center; gap: 12px; font-size: 0.82rem; color: rgba(0,60,88,0.7); white-space: nowrap; padding-top: 2px; }
 
 /* Botones de perfiles */
 .perfiles-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
@@ -533,4 +578,9 @@ onMounted(async () => {
 .sin-guardar { font-size: 0.85rem; color: #b86e00; font-weight: 600; }
 .btn-principal { background: $color-primario; color: #fff; border: none; border-radius: 10px; padding: 12px 20px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; &:hover { opacity: 0.9; } &:disabled { opacity: 0.5; cursor: not-allowed; } }
 .btn-secundario { background: rgba(0,60,88,0.08); color: $color-primario; border: 1px solid rgba(0,60,88,0.2); border-radius: 10px; padding: 12px 20px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; &:hover { background: rgba(0,60,88,0.14); } }
+
+@media (max-width: 900px) {
+  .prestacion-cabecera { grid-template-columns: 1fr; }
+  .prestacion-datos { justify-content: flex-start; flex-wrap: wrap; white-space: normal; }
+}
 </style>
