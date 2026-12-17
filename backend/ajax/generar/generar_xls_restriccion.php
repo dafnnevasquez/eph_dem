@@ -228,7 +228,7 @@ $xlsx->addSheet($hoja5, 'URPA')
     ->mergeCells('A1:D1')
     ->setColWidth('A', 44)->setColWidth('B', 10)->setColWidth('C:D', 16);
 
-$filename = ephdem_nombre_archivo('Restriccion_RRHH_', $nombre, 'xlsx');
+$filename = ephdem_nombre_archivo('Reporte_con_Restriccion_RRHH_', $nombre, 'xlsx');
 
 header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
 header('Content-Disposition: attachment; filename="' . $filename . '"');

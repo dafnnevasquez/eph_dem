@@ -79,6 +79,8 @@ try {
     $box    = SIGEM_EPHDEM_CERRADA_CalcularBoxes($conn, $proyecto_id);
     $equip  = SIGEM_EPHDEM_CERRADA_CalcularEquipamiento($conn, $proyecto_id);
     $vistas = SIGEM_EPHDEM_CERRADA_CalcularEquipamientoPorRecinto($conn, $equip);
+    // URPA: solo para informar en el resumen que no está incluida en el total.
+    $urpa   = SIGEM_EPHDEM_CERRADA_CalcularURPA($conn, (int)$pab['pabellones_total']);
 } catch (\Throwable $e) {
     mysqli_close($conn);
     ephdem_pdf_error(500, 'Error en el calculo: ' . $e->getMessage());
@@ -153,11 +155,20 @@ $pdf->Ln(6);
 
 /* --- Resumen ejecutivo --- */
 $totalEquipos = array_sum(array_column($equip['equipos'], 'cantidad'));
-$resumenTexto = "Este informe presenta el resultado del calculo de equipamiento medico " .
-    "para el proyecto \"$nombre\", segun la metodologia EEMM (Estimacion de Equipos " .
-    "Medicos segun Demanda). Se estimo un total de $totalEquipos unidades de equipamiento, " .
-    "distribuidas en {$pab['pabellones_total']} pabellones quirurgicos y {$box['boxes_total']} boxes/cubiculos " .
-    "de cuidados criticos (UCI/UTI).";
+$resumenTexto = "Este informe presenta el resultado del cálculo de equipamiento médico " .
+    "para el proyecto \"$nombre\", según la metodología EEMM (Estimación de Equipos " .
+    "Médicos según Demanda). Se estimó un total de $totalEquipos unidades de equipamiento, " .
+    "distribuidas en {$pab['pabellones_total']} pabellones quirúrgicos y {$box['boxes_total']} boxes/cubículos " .
+    "de cuidados críticos (UCI/UTI).";
+
+// Aclaración: el total no incluye la URPA (la pantalla Resultados sí la suma).
+$totalUrpa    = array_sum(array_column($urpa['equipos'] ?? [], 'cantidad'));
+$camillasUrpa = (int)($urpa['nro_camillas'] ?? 0);
+if ($totalUrpa > 0) {
+    $resumenTexto .= " Este total no incluye el equipamiento de la sala de recuperación " .
+        "post-anestésica (URPA): $totalUrpa unidades asociadas a $camillasUrpa camillas, " .
+        "que se detallan en la pantalla de Resultados.";
+}
 $pdf->SetFont('Arial', 'B', 12);
 $pdf->Cell(0, 8, utf8_decode('1) Resumen Ejecutivo'), 0, 1, 'L');
 $pdf->SetFont('Arial', '', 10);
@@ -205,7 +216,7 @@ foreach ($vistas['por_recinto'] as $rid => $rec) {
     if (!empty($rec['estacion_enfermeria'])) {
         $pdf->Ln(2);
         $pdf->SetFont('Arial', 'BI', 9);
-        $pdf->Cell(0, 6, utf8_decode('Estacion de Enfermeria (Norma UPC)'), 0, 1, 'L');
+        $pdf->Cell(0, 6, utf8_decode('Estación de Enfermería (Norma UPC)'), 0, 1, 'L');
         $pdf->SetFont('Arial', '', 9);
         $pdf->CabeceraTabla('Equipo', 'Cantidad');
         foreach ($rec['estacion_enfermeria'] as $e) {
@@ -222,7 +233,7 @@ if (!empty($vistas['demanda_compartida'])) {
     $pdf->Cell(0, 8, utf8_decode('4) Equipos de Demanda Compartida (multi-recinto)'), 0, 1, 'L');
     $pdf->SetFont('Arial', '', 9);
     $pdf->MultiCell(0, 5, utf8_decode(
-        'Estos equipos reciben demanda de mas de un recinto y no se atribuyen a uno solo; ' .
+        'Estos equipos reciben demanda de más de un recinto y no se atribuyen a uno solo; ' .
         'su cantidad es el total real.'
     ));
     $pdf->Ln(2);
@@ -239,25 +250,25 @@ if (!empty($vistas['demanda_compartida'])) {
 /* --- Formula EEMM y fuentes --- */
 $pdf->AddPage();
 $pdf->SetFont('Arial', 'B', 12);
-$pdf->Cell(0, 8, utf8_decode('5) Formula de Calculo (EEMM)'), 0, 1, 'L');
+$pdf->Cell(0, 8, utf8_decode('5) Fórmula de Cálculo (EEMM)'), 0, 1, 'L');
 $pdf->SetFont('Arial', '', 9);
-$formula = "DEMANDA EEMM = (Demanda Anual / Dias Laborales) / [ (60 / Tiempo Procedimiento) x Disponibilidad x Jornada Efectiva ]\n\n" .
+$formula = "DEMANDA EEMM = (Demanda Anual / Días Laborales) / [ (60 / Tiempo Procedimiento) x Disponibilidad x Jornada Efectiva ]\n\n" .
     "Donde:\n" .
     "- Demanda Anual: cantidad total de atenciones proyectadas.\n" .
-    "- Dias Laborales: dias efectivos de operacion al ano.\n" .
-    "- Tiempo Procedimiento: duracion en minutos del procedimiento.\n" .
+    "- Días Laborales: días efectivos de operación al año.\n" .
+    "- Tiempo Procedimiento: duración en minutos del procedimiento.\n" .
     "- Disponibilidad: porcentaje de disponibilidad real del equipo (decimal).\n" .
     "- Jornada Efectiva: horas de jornada efectiva de trabajo.\n\n" .
-    "Formula propuesta por la Ing. Clinica Eyleen Spencer Yates.";
+    "Fórmula propuesta por la Ing. Clínica Eyleen Spencer Yates.";
 $pdf->MultiCell(0, 5, utf8_decode($formula));
 $pdf->Ln(4);
 $pdf->SetFont('Arial', 'B', 11);
 $pdf->Cell(0, 7, utf8_decode('Fuentes'), 0, 1, 'L');
 $pdf->SetFont('Arial', '', 8);
-$fuentes = "1) Guia Metodologica para Estudios Preinversionales Hospitalarios (MINSAL).\n" .
-    "2) Decreto 58 - Normas Tecnicas Basicas.\n" .
-    "3) Anexo 1 NTB de Autorizacion Sanitaria para Atencion Cerrada.\n" .
-    "4) Guias para el Diseno de Establecimientos Hospitalarios (MINSAL).";
+$fuentes = "1) Guía Metodológica para Estudios Preinversionales Hospitalarios (MINSAL).\n" .
+    "2) Decreto 58 - Normas Técnicas Básicas.\n" .
+    "3) Anexo 1 NTB de Autorización Sanitaria para Atención Cerrada.\n" .
+    "4) Guías para el Diseño de Establecimientos Hospitalarios (MINSAL).";
 $pdf->MultiCell(0, 5, utf8_decode($fuentes));
 
 /* --- Salida ---------------------------------------------------------- */

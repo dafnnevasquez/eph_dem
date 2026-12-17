@@ -77,7 +77,7 @@ class PrestacionPerfilService
                 return 'En «' . $nombre . '», «' . $tipo . '»: los minutos por intervención deben ser mayores que 0 y como máximo 1440.';
             }
             if (!is_numeric($v) || (float)$v <= 0 || (float)$v > self::MAX_VECES) {
-                return 'En «' . $nombre . '», «' . $tipo . '»: las veces al día deben ser mayores que 0.';
+                return 'En «' . $nombre . '», «' . $tipo . '»: las veces al día deben ser mayores que 0 y como máximo 1440.';
             }
             $tMin = $prestaciones[$id]['t_min'];
             if ($tMin === null || (float)$tMin <= 0) {

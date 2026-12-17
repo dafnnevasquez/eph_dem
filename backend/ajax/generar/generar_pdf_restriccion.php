@@ -119,9 +119,11 @@ if (file_exists($logoPath)) {
     $pdf->Image($logoPath, 15, 10, 60);
 }
 $pdf->SetY(35);
-$pdf->SetFont('Arial', 'B', 15);
+$pdf->SetFont('Arial', 'B', 16);
 $pdf->SetTextColor(0, 60, 88);
-$pdf->Cell(0, 9, ephdem_txt('RESULTADO CON RESTRICCIÓN DE RR.HH.'), 0, 1, 'C');
+$pdf->Cell(0, 10, ephdem_txt('INFORME DE EQUIPAMIENTO MÉDICO'), 0, 1, 'C');
+$pdf->SetFont('Arial', 'B', 12);
+$pdf->Cell(0, 7, ephdem_txt('Con restricción de recursos humanos'), 0, 1, 'C');
 $pdf->SetFont('Arial', '', 11);
 $pdf->Cell(0, 7, ephdem_txt('Estudio de Preinversión Hospitalaria - Atención Cerrada'), 0, 1, 'C');
 $pdf->Ln(2);
@@ -147,7 +149,7 @@ $pdf->Parrafo(
 $pdf->Ln(2);
 $filas = [['Pabellones y boxes', $t['modulos_normal'], $t['modulos_restringido']]];
 if (isset($t['equipos_normal'])) {
-    $filas[] = ['Equipamiento (todos los tipos)', $t['equipos_normal'], $t['equipos_restringido']];
+    $filas[] = ['Equipamiento (todos los tipos, sin URPA)', $t['equipos_normal'], $t['equipos_restringido']];
 }
 if (!empty($res['urpa']) && $res['urpa']['normal']['camillas'] > 0) {
     $filas[] = ['Camillas URPA', $res['urpa']['normal']['camillas'], $res['urpa']['restringido']['camillas']];
@@ -268,5 +270,5 @@ $pdf->Parrafo(
 );
 
 /* --- Salida ---------------------------------------------------------- */
-$pdf->Output('D', ephdem_nombre_archivo('Restriccion_RRHH_', $nombre, 'pdf'));
+$pdf->Output('D', ephdem_nombre_archivo('Informe_EPH_Cerrada_Restriccion_', $nombre, 'pdf'));
 exit;
