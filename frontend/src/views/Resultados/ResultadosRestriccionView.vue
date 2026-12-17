@@ -183,7 +183,7 @@
                           <th>
                             <span class="th-con-info">
                               <span>Suficiencia</span>
-                              <InfoTip titulo="Suficiencia" flotante>Horas disponibles ÷ horas requeridas. En verde (100 % o más), el perfil alcanza. En naranjo (menos de 100 %), el perfil limita la demanda que se puede cubrir.</InfoTip>
+                              <InfoTip titulo="Suficiencia" flotante>Indica si las horas que tiene este perfil alcanzan para cubrir toda la demanda del recinto. "Alcanza" (verde): hay horas suficientes. "Insuficiente" (naranjo): faltan horas, y este perfil limita la atención que se puede dar.</InfoTip>                            
                             </span>
                           </th>
                           <th>
@@ -213,7 +213,9 @@
                           <td>{{ formatoNumero(Math.round(p.a)) }}</td>
                           <td>
                             <span v-if="p.rho === null">—</span>
-                            <span v-else class="chip-suf" :class="p.rho >= 1 ? 'suf-ok' : 'suf-baja'">{{ formatoSuficiencia(p.rho) }}</span>
+                            <span v-else class="chip-suf" :class="p.rho >= 1 ? 'suf-ok' : 'suf-baja'">
+                              {{ p.rho >= 1 ? 'Alcanza' : 'Insuficiente' }}
+                            </span>
                           </td>
                           <td>{{ formatoNumero(p.n) }}</td>
                           <td>{{ p.n_min === null ? '—' : formatoNumero(p.n_min) }}</td>
@@ -223,8 +225,8 @@
                     </table>
                   </div>
                   <p v-if="r.por_perfil.length" class="res-leyenda">
-                    Suficiencia en <span class="suf-ok-texto">verde</span>: el perfil alcanza (100 % o más).
-                    En <span class="suf-baja-texto">naranjo</span>: el perfil limita la demanda que se puede cubrir.
+                    Suficiencia: <span class="suf-ok-texto">Alcanza</span> si el perfil cubre toda su demanda;
+                    <span class="suf-baja-texto">Insuficiente</span> si limita la demanda que se puede cubrir.
                   </p>
                 </div>
               </div>
@@ -329,11 +331,7 @@ function formatoNumero(n) { return n === null || n === undefined ? '—' : Numbe
 function formatoPorcentaje(x) {
   return `${(x * 100).toLocaleString('es-CL', { maximumFractionDigits: 0 })} %`
 }
-// Suficiencia siempre en %. Bajo 100 % se redondea hacia abajo, para que un 99,6 % no se vea como "100 %"
-function formatoSuficiencia(rho) {
-  const pct = rho < 1 ? Math.floor(rho * 100) : Math.round(rho * 100)
-  return `${pct.toLocaleString('es-CL')} %`
-}
+
 function textoAlpha(r) {
   if (!r.con_datos_planilla_a || r.alpha >= 1) return 'Sin restricción'
   return `α = ${r.alpha.toLocaleString('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
@@ -559,7 +557,7 @@ onMounted(() => {
 .tabla-res th:first-child .th-con-info { justify-content: flex-start; }
 
 /* Suficiencia */
-.chip-suf { display: inline-block; min-width: 64px; border-radius: 999px; padding: 3px 10px; font-weight: 700; }
+.chip-suf { display: inline-block; min-width: 90px; border-radius: 999px; padding: 3px 10px; font-weight: 700; font-size: 0.82rem; }
 .suf-ok { background: #e6f4ea; color: #1e6b34; }
 .suf-baja { background: #fff1db; color: #8a5300; }
 .suf-ok-texto { color: #1e6b34; font-weight: 700; }

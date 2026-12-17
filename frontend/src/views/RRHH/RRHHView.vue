@@ -34,8 +34,8 @@
             <span class="instruccion-icon-circle"><i class="fa-solid fa-circle-info"></i></span>
             <span class="instruccion-texto">
               Aprieta los perfiles que trabajan en cada recinto y completa sus datos.
-              Para repetir un valor en todas las filas, escríbelo en "Mismo valor para todos" y presiona <b>Enter</b>.
-              ¿Falta un perfil? Aprieta "+ Perfil nuevo".
+              Para repetir un valor en todas las filas, escríbelo en "Mismo valor para todos" y haz clic en <b>Aplicar</b> o presiona <b>Enter</b>.
+              ¿Falta un perfil? Aprieta "+ Perfil nuevo" y se añadirá al recinto que estés completando.
             </span>
           </div>
           <span class="guia-pista">

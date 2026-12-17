@@ -80,11 +80,13 @@
           <div class="instruccion-indicator">
             <span class="instruccion-icon-circle"><i class="fa-solid fa-circle-info"></i></span>
             <span class="instruccion-texto">
-              Completa las variables de cada prestación. Para repetir un valor en todas las filas, escríbelo en "Mismo valor para todos" y presiona <b>Enter</b>.
-              ¿Dudas con algún dato? Pasa el mouse por la <span class="info-icon info-icon--demo" aria-hidden="true">i</span>.
+              Completa las variables de cada prestación. Para repetir un valor en todas las filas, escríbelo en "Mismo valor para todos" y haz clic en <b>Aplicar</b> o presiona <b>Enter</b>.
               En UCI y UTI, usa la calculadora para obtener los días cama.
             </span>
           </div>
+          <span class="guia-pista">
+            ¿Dudas con algún dato? Pasa el mouse por la <span class="info-icon info-icon--demo" aria-hidden="true">i</span>
+          </span>
         </header>
 
         <section v-if="cargandoFilas" class="panel-vacio panel-cargando">
@@ -426,6 +428,9 @@ onBeforeUnmount(() => { document.removeEventListener('pointerdown', cerrarCalcul
 .instruccion-texto { font-size: 1.05rem; color: $color-primario; line-height: 1.8; strong { font-weight: 700; } }
 .info-icon { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; margin-left: 6px; border-radius: 50%; background: rgba(0,60,88,0.14); color: $color-primario; font-size: 0.72rem; font-weight: 700; cursor: help; }
 .info-icon--demo { pointer-events: none; cursor: default; vertical-align: middle; }
+/* Pista "pasa el mouse por la i", igual que en las otras pantallas */
+.guia-pista { display: inline-flex; align-items: center; align-self: flex-start; gap: 6px; margin-top: 10px; font-size: 0.85rem; color: rgba(0,60,88,0.75); background: #fff; border: 1px dashed #b8d0ef; border-radius: 999px; padding: 4px 12px; }
+.guia-pista .info-icon { margin-left: 0; }
 
 .calculadora-wrapper { position: relative; display: flex; flex-direction: column; align-items: flex-end; flex: 0 0 auto; }
 .calculadora-toggle { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border: 1.5px solid $color-primario; border-radius: 999px; background: rgba(0,60,88,0.06); color: $color-primario; font-weight: 700; font-size: 0.93rem; cursor: pointer; white-space: nowrap; &:hover { background: rgba(0,60,88,0.12); } }
